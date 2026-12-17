@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import textwrap
 from typing import Any
 
 from iamwarden import __version__
@@ -77,8 +79,22 @@ def _scope_line(result: ScanResult) -> str:
 
 
 # -- terminal ------------------------------------------------------------------------------
-def render_terminal(result: ScanResult, colour: bool = False, verbose: bool = False) -> str:
+def _wrap(text: str, indent: int, width: int, hanging: int = 2) -> list[str]:
+    return textwrap.wrap(
+        text,
+        width=width,
+        initial_indent=" " * indent,
+        subsequent_indent=" " * (indent + hanging),
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
+
+
+def render_terminal(
+    result: ScanResult, colour: bool = False, verbose: bool = False, width: int | None = None
+) -> str:
     style = Style(colour)
+    width = width or max(80, min(shutil.get_terminal_size((110, 24)).columns, 160))
     account = result.account
     lines = [
         style(f"iamwarden {__version__}", BOLD)
@@ -92,17 +108,20 @@ def render_terminal(result: ScanResult, colour: bool = False, verbose: bool = Fa
             continue
         lines.append(style(f"{severity.value.upper()} ({len(group)})", COLOURS[severity]))
         for finding in group:
-            lines.append(f"  {style(finding.check_id, COLOURS[severity])}  {finding.message}")
+            head = _wrap(f"{finding.check_id:<6}  {finding.message}", 2, width, hanging=8)
+            first = head[0].replace(finding.check_id, style(finding.check_id, COLOURS[severity]), 1)
+            lines.extend([first, *head[1:]])
             details = list(finding.details)
             if not verbose and len(details) > TERMINAL_DETAIL_LIMIT:
                 hidden = len(details) - TERMINAL_DETAIL_LIMIT + 1
                 details = [*details[: TERMINAL_DETAIL_LIMIT - 1], f"... {hidden} more (--verbose)"]
-            lines.extend(style(f"          {d}", DIM) for d in details)
+            for detail in details:
+                lines.extend(style(line, DIM) for line in _wrap(detail, 10, width))
         lines.append("")
     if result.analysis.attack_paths:
         lines.append(style(f"ATTACK PATHS TO ADMIN ({len(result.analysis.attack_paths)})", BOLD))
         for index, path in enumerate(result.analysis.attack_paths, start=1):
-            lines.append(f"  {index}. {path.render()}")
+            lines.extend(_wrap(f"{index}. {path.render()}", 2, width, hanging=3))
         lines.append("")
     for warning in account.warnings:
         lines.append(style(f"note: {warning}", DIM))
