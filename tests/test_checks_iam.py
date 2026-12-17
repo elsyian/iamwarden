@@ -111,3 +111,18 @@ class IamCheckTests(ExportTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChainedEscalationTests(ExportTestCase):
+    def test_iam006_chain(self) -> None:
+        from tests.helpers import account_trust
+
+        b = ExportBuilder().user("x", inline={"p": doc(allow("sts:AssumeRole"))})
+        b.role(
+            "r", account_trust(), inline={"q": doc(allow("iam:PutRolePolicy", arn("role", "r")))}
+        )
+        findings = scan(self.load(b), only=["IAM006"]).findings
+        self.assertEqual([f.label for f in findings], ["user/x"])
+        self.assertEqual(len(findings[0].details), 2)
+        lone = ExportBuilder().user("x", inline={"p": doc(allow("iam:PutUserPolicy"))})
+        self.assertEqual(scan(self.load(lone), only=["IAM006"]).findings, [])

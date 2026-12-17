@@ -256,3 +256,34 @@ class PrivilegeEscalation(Check):
                 severity=path.severity,
                 details=details,
             )
+
+
+@register
+class ChainedEscalation(Check):
+    id = "IAM006"
+    title = "Indirect path to admin through role assumption"
+    severity = Severity.CRITICAL
+    category = "iam"
+    description = (
+        "The principal has no direct escalation method of its own, but it can assume a role (or "
+        "take over another identity) that can. Each hop looks harmless in isolation, which is "
+        "exactly why chained paths survive reviews."
+    )
+    remediation = (
+        "Break the chain at its weakest link: restrict who can assume the intermediate role "
+        "(trust policy and identity-side sts:AssumeRole), or remove the escalation permission "
+        "from the role itself."
+    )
+    references = (RHINO_URL, EVALUATION_LOGIC)
+    mitre = ("T1548.005", "T1078.004")
+
+    def run(self, ctx: ScanContext) -> Iterator[Finding]:
+        for path in ctx.analysis.attack_paths:
+            if len(path.hops) < 2:
+                continue
+            details = [f"{hop.source} --[{hop.via}]--> {hop.destination}" for hop in path.hops]
+            yield self.principal_finding(
+                path.start,
+                f"{path.start.label} can reach administrator access in {len(path.hops)} steps",
+                details=details,
+            )

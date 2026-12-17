@@ -113,13 +113,24 @@ def describe_statement(statement: Statement) -> str:
         actions = "NotAction " + ", ".join(statement.not_actions)
     else:
         actions = ", ".join(statement.actions)
-    if statement.not_resources is not None:
-        resources = "NotResource " + ", ".join(statement.not_resources)
+    if statement.principal is not None or statement.not_principal is not None:
+        mapping = statement.principal or statement.not_principal or ()
+        who = "; ".join(f"{kind} {', '.join(values)}" for kind, values in mapping)
+        prefix = "NotPrincipal" if statement.principal is None else "Principal"
+        target = f"{prefix} {who}"
+    elif statement.not_resources is not None:
+        target = "NotResource " + ", ".join(statement.not_resources)
     else:
-        resources = ", ".join(statement.resources) or "-"
-    text = f"{statement.effect} {actions} on {resources}"
+        target = ", ".join(statement.resources) or "-"
+    joiner = (
+        "for" if statement.principal is not None or statement.not_principal is not None else "on"
+    )
+    text = f"{statement.effect} {actions} {joiner} {target}"
+    if statement.principal is not None and statement.resources:
+        text += f" on {', '.join(statement.resources)}"
     if statement.has_conditions:
-        text += " (conditional)"
+        keys = sorted({key for _, key, _ in statement.conditions})
+        text += f" (conditional on {', '.join(keys)})"
     if statement.source:
         text += f" [{statement.source}]"
     return text
