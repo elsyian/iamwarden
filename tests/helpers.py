@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -199,6 +200,8 @@ class ExportBuilder:
         return self
 
     def write(self, root: Path) -> Path:
+        if root.exists():
+            shutil.rmtree(root)
         (root / "s3").mkdir(parents=True, exist_ok=True)
         (root / "metadata.json").write_text(
             json.dumps({"account_id": ACCOUNT, "collected_at": AS_OF.isoformat()}), "utf-8"
