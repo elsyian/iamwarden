@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+# Raw exports from real accounts must never be committed - only the fictional examples/ data.
+/exports/
+/aws-export*/
+# Scratch reports - the committed ones live in examples/
+/report.*
+/iamwarden.sarif
