@@ -1,0 +1,6 @@
+{
+    "LoggingEnabled": {
+        "TargetBucket": "nw-audit-archive",
+        "TargetPrefix": "nw-access-logs/"
+    }
+}

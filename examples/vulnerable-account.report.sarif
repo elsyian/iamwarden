@@ -1,0 +1,2632 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "iamwarden",
+          "version": "0.1.0",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/elsyian/iamwarden",
+          "rules": [
+            {
+              "id": "CRD001",
+              "name": "ConsolePasswordWithoutMFA",
+              "shortDescription": {
+                "text": "Console password without MFA"
+              },
+              "fullDescription": {
+                "text": "The user can sign in to the AWS console with a password alone. Phished or reused passwords are one of the most common ways cloud accounts are taken over."
+              },
+              "help": {
+                "text": "Enforce MFA for every console user (ideally phishing-resistant FIDO2 keys), or move human access to IAM Identity Center and remove IAM user passwords entirely.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+                "markdown": "**Remediation:** Enforce MFA for every console user (ideally phishing-resistant FIDO2 keys), or move human access to IAM Identity Center and remove IAM user passwords entirely.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd001",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "8.0",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.10 (MFA for all IAM users with a console password)"
+                ]
+              }
+            },
+            {
+              "id": "CRD002",
+              "name": "RootAccountWithoutMFA",
+              "shortDescription": {
+                "text": "Root account without MFA"
+              },
+              "fullDescription": {
+                "text": "The root user has unrestricted access that no IAM policy can limit. Without MFA, the account's security rests on one password and the root email inbox."
+              },
+              "help": {
+                "text": "Enable MFA on the root user (a hardware or passkey FIDO2 authenticator is best), store it securely, and stop using root for everyday tasks.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+                "markdown": "**Remediation:** Enable MFA on the root user (a hardware or passkey FIDO2 authenticator is best), store it securely, and stop using root for everyday tasks.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd002",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.5 (MFA enabled for the root user)"
+                ]
+              }
+            },
+            {
+              "id": "CRD003",
+              "name": "RootAccountHasActiveAccessKeys",
+              "shortDescription": {
+                "text": "Root account has active access keys"
+              },
+              "fullDescription": {
+                "text": "Access keys for the root user give programmatic, unrestricted, MFA-free access to the whole account. There is almost never a legitimate reason for them to exist."
+              },
+              "help": {
+                "text": "Delete the root access keys and use IAM roles for automation instead.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+                "markdown": "**Remediation:** Delete the root access keys and use IAM roles for automation instead.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd003",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.4 (no root user access key exists)"
+                ]
+              }
+            },
+            {
+              "id": "CRD004",
+              "name": "AccessKeyOlderThan90Days",
+              "shortDescription": {
+                "text": "Access key older than 90 days"
+              },
+              "fullDescription": {
+                "text": "Long-lived access keys accumulate in CI systems, laptops and old repositories. The older a key is, the more places it has probably been copied to."
+              },
+              "help": {
+                "text": "Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+                "markdown": "**Remediation:** Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd004",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.14 (access keys rotated every 90 days or less)"
+                ]
+              }
+            },
+            {
+              "id": "CRD005",
+              "name": "ActiveAccessKeyUnused",
+              "shortDescription": {
+                "text": "Active access key unused"
+              },
+              "fullDescription": {
+                "text": "An active access key has never been used, or not for more than 90 days. Unused credentials are pure risk: nothing breaks if they are removed, but they still work for whoever finds them."
+              },
+              "help": {
+                "text": "Deactivate the key, wait to confirm nothing breaks, then delete it.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+                "markdown": "**Remediation:** Deactivate the key, wait to confirm nothing breaks, then delete it.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd005",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "3.0",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.12 (credentials unused for 45 days or more disabled; iamwarden uses 90 days)"
+                ]
+              }
+            },
+            {
+              "id": "CRD006",
+              "name": "InactiveUserStillHasActiveAccessKeys",
+              "shortDescription": {
+                "text": "Inactive user still has active access keys"
+              },
+              "fullDescription": {
+                "text": "The user has not signed in or used any access key for over 90 days (or ever), yet still holds active keys - typically a leaver, a retired integration or a forgotten test account."
+              },
+              "help": {
+                "text": "Confirm with the owner, then deactivate the keys and delete or disable the user. Review inactive identities on a schedule.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+                "markdown": "**Remediation:** Confirm with the owner, then deactivate the keys and delete or disable the user. Review inactive identities on a schedule.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#crd006",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "credentials",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "IAM001",
+              "name": "AdministratorEquivalentPrincipal",
+              "shortDescription": {
+                "text": "Administrator-equivalent principal"
+              },
+              "fullDescription": {
+                "text": "The principal is allowed every action on every resource (Allow * on *) with no condition, so compromising its credentials means compromising the whole account. Long-lived users with admin rights are the most common route from a leaked key to a full breach."
+              },
+              "help": {
+                "text": "Grant least-privilege policies for day-to-day work. Keep admin access on a small number of roles that require MFA (or SSO) to assume, and remove AdministratorAccess from IAM users. IAM Access Analyzer policy generation can build a scoped policy from CloudTrail.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+                "markdown": "**Remediation:** Grant least-privilege policies for day-to-day work. Keep admin access on a small number of roles that require MFA (or SSO) to assume, and remove AdministratorAccess from IAM users. IAM Access Analyzer policy generation can build a scoped policy from CloudTrail.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam001",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "8.0",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.16 (no full '*:*' administrative policies attached)"
+                ]
+              }
+            },
+            {
+              "id": "IAM002",
+              "name": "AllowStatementUsesNotAction",
+              "shortDescription": {
+                "text": "Allow statement uses NotAction"
+              },
+              "fullDescription": {
+                "text": "An Allow with NotAction grants every action except the ones listed - including every action in services AWS launches in future. It is almost always broader than intended."
+              },
+              "help": {
+                "text": "Replace NotAction with an explicit Action list. If the intent is 'everything except IAM', pair an explicit Allow with an explicit Deny instead.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html",
+                "markdown": "**Remediation:** Replace NotAction with an explicit Action list. If the intent is 'everything except IAM', pair an explicit Allow with an explicit Deny instead.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam002",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "IAM003",
+              "name": "SensitiveActionAllowedOnResource",
+              "shortDescription": {
+                "text": "Sensitive action allowed on Resource '*'"
+              },
+              "fullDescription": {
+                "text": "Actions such as iam:PassRole, sts:AssumeRole, kms:Decrypt or secretsmanager:GetSecretValue are granted on every resource. Scoping these to specific ARNs is the difference between 'can pass the app role' and 'can pass the admin role'."
+              },
+              "help": {
+                "text": "Replace Resource '*' with the specific role, key, secret or bucket ARNs required, or add conditions such as iam:PassedToService or aws:ResourceTag.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html\n- https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+                "markdown": "**Remediation:** Replace Resource '*' with the specific role, key, secret or bucket ARNs required, or add conditions such as iam:PassedToService or aws:ResourceTag.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html>\n- <https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam003",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam",
+                  "T1548.005"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "IAM004",
+              "name": "InlinePoliciesInUse",
+              "shortDescription": {
+                "text": "Inline policies in use"
+              },
+              "fullDescription": {
+                "text": "Inline policies are embedded in a single user, group or role. They are not reusable, are easy to miss in reviews, and attaching permissions directly to users bypasses group-based access management."
+              },
+              "help": {
+                "text": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+                "markdown": "**Remediation:** Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam004",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "3.0",
+                "cis": [
+                  "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+                ]
+              }
+            },
+            {
+              "id": "IAM005",
+              "name": "PrivilegeEscalationPath",
+              "shortDescription": {
+                "text": "Privilege escalation path"
+              },
+              "fullDescription": {
+                "text": "The principal holds a combination of permissions that lets it grant itself more access or act as a more privileged identity - for example creating a new version of a policy attached to itself, or passing an admin role to a Lambda function it can invoke. Critical when the end result is administrator access, high for lateral movement."
+              },
+              "help": {
+                "text": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.\n\n- https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+                "markdown": "**Remediation:** Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.\n\n- <https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam005",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam",
+                  "T1098",
+                  "T1098.001",
+                  "T1098.003",
+                  "T1548.005"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "IAM006",
+              "name": "IndirectPathToAdminThroughRoleAssumption",
+              "shortDescription": {
+                "text": "Indirect path to admin through role assumption"
+              },
+              "fullDescription": {
+                "text": "The principal has no direct escalation method of its own, but it can assume a role (or take over another identity) that can. Each hop looks harmless in isolation, which is exactly why chained paths survive reviews."
+              },
+              "help": {
+                "text": "Break the chain at its weakest link: restrict who can assume the intermediate role (trust policy and identity-side sts:AssumeRole), or remove the escalation permission from the role itself.\n\n- https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+                "markdown": "**Remediation:** Break the chain at its weakest link: restrict who can assume the intermediate role (trust policy and identity-side sts:AssumeRole), or remove the escalation permission from the role itself.\n\n- <https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#iam006",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "iam",
+                  "T1548.005",
+                  "T1078.004"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "S3001",
+              "name": "BucketPolicyGrantsPublicAccess",
+              "shortDescription": {
+                "text": "Bucket policy grants public access"
+              },
+              "fullDescription": {
+                "text": "A bucket policy statement allows Principal '*' without a condition that limits who can use it (source VPC/IP, organisation, account). Anyone on the internet can perform the allowed actions - critical when those include writes or policy changes."
+              },
+              "help": {
+                "text": "Remove the public statement or restrict it with aws:SourceVpce, aws:PrincipalOrgID or similar. Serve public content through CloudFront with origin access control instead, and enable Block Public Access (RestrictPublicBuckets) on the account.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+                "markdown": "**Remediation:** Remove the public statement or restrict it with aws:SourceVpce, aws:PrincipalOrgID or similar. Serve public content through CloudFront with origin access control instead, and enable Block Public Access (RestrictPublicBuckets) on the account.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html>\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3001",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3",
+                  "T1530"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "8.0",
+                "cis": [
+                  "CIS AWS Foundations - S3 'Block Public Access' controls"
+                ]
+              }
+            },
+            {
+              "id": "S3002",
+              "name": "BucketACLGrantsAccessToEveryone",
+              "shortDescription": {
+                "text": "Bucket ACL grants access to everyone"
+              },
+              "fullDescription": {
+                "text": "The bucket ACL grants permissions to the AllUsers or AuthenticatedUsers group. AuthenticatedUsers means any AWS account anywhere, not just yours."
+              },
+              "help": {
+                "text": "Remove the grant and set Object Ownership to 'Bucket owner enforced' so ACLs are disabled entirely; use bucket policies for access control.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+                "markdown": "**Remediation:** Remove the grant and set Object Ownership to 'Bucket owner enforced' so ACLs are disabled entirely; use bucket policies for access control.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html>\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3002",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3",
+                  "T1530"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "8.0",
+                "cis": [
+                  "CIS AWS Foundations - S3 'Block Public Access' controls"
+                ]
+              }
+            },
+            {
+              "id": "S3003",
+              "name": "BucketBlockPublicAccessMissingOrPartlyDisabled",
+              "shortDescription": {
+                "text": "Bucket Block Public Access missing or partly disabled"
+              },
+              "fullDescription": {
+                "text": "S3 Block Public Access is the safety net that stops a mistaken policy or ACL from exposing data. Here it is not configured on the bucket (or some settings are off) and the account-level block does not cover the gap."
+              },
+              "help": {
+                "text": "Turn on all four Block Public Access settings at the account level, and on the bucket unless it deliberately serves public content.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+                "markdown": "**Remediation:** Turn on all four Block Public Access settings at the account level, and on the bucket unless it deliberately serves public content.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3003",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3",
+                  "T1530"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": [
+                  "CIS AWS Foundations - S3 'Block Public Access' controls"
+                ]
+              }
+            },
+            {
+              "id": "S3004",
+              "name": "AccountLevelBlockPublicAccessMissingOrPartlyDisabled",
+              "shortDescription": {
+                "text": "Account-level Block Public Access missing or partly disabled"
+              },
+              "fullDescription": {
+                "text": "Account-level Block Public Access applies to every bucket, including ones created tomorrow by someone in a hurry. Without it, each bucket relies on its own settings."
+              },
+              "help": {
+                "text": "Enable all four settings with `aws s3control put-public-access-block` (or in the S3 console under 'Block Public Access settings for this account').\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+                "markdown": "**Remediation:** Enable all four settings with `aws s3control put-public-access-block` (or in the S3 console under 'Block Public Access settings for this account').\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3004",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3",
+                  "T1530"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": [
+                  "CIS AWS Foundations - S3 'Block Public Access' controls"
+                ]
+              }
+            },
+            {
+              "id": "S3005",
+              "name": "NoDefaultBucketEncryption",
+              "shortDescription": {
+                "text": "No default bucket encryption"
+              },
+              "fullDescription": {
+                "text": "GetBucketEncryption reported no default encryption configuration. Since January 2023 S3 encrypts new objects with SSE-S3 by default, so this mostly appears in older exports or where the configuration was removed; objects written before that may be unencrypted."
+              },
+              "help": {
+                "text": "Set default encryption explicitly (SSE-KMS with a customer-managed key where you need key-level access control and CloudTrail visibility of decrypts).\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html",
+                "markdown": "**Remediation:** Set default encryption explicitly (SSE-KMS with a customer-managed key where you need key-level access control and CloudTrail visibility of decrypts).\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3005",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "3.0",
+                "cis": [
+                  "CIS AWS Foundations - S3 encryption-at-rest control area"
+                ]
+              }
+            },
+            {
+              "id": "S3006",
+              "name": "BucketVersioningNotEnabled",
+              "shortDescription": {
+                "text": "Bucket versioning not enabled"
+              },
+              "fullDescription": {
+                "text": "Without versioning, an overwritten or deleted object is gone. Versioning (ideally with Object Lock or MFA Delete for critical data) is the main defence against accidental deletion and ransomware-style overwrite of bucket contents."
+              },
+              "help": {
+                "text": "Enable versioning and add a lifecycle rule to expire non-current versions so storage costs stay bounded.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+                "markdown": "**Remediation:** Enable versioning and add a lifecycle rule to expire non-current versions so storage costs stay bounded.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3006",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3",
+                  "T1485",
+                  "T1486"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "3.0",
+                "cis": []
+              }
+            },
+            {
+              "id": "S3007",
+              "name": "ServerAccessLoggingDisabled",
+              "shortDescription": {
+                "text": "Server access logging disabled"
+              },
+              "fullDescription": {
+                "text": "Server access logs record every request to the bucket. Without them (or CloudTrail S3 data events) there is no way to tell what was read after a suspected exposure."
+              },
+              "help": {
+                "text": "Enable server access logging to a dedicated log bucket, or enable CloudTrail data events for the bucket.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html",
+                "markdown": "**Remediation:** Enable server access logging to a dedicated log bucket, or enable CloudTrail data events for the bucket.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3007",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "3.0",
+                "cis": [
+                  "CIS AWS Foundations - logging control area (S3 access logging)"
+                ]
+              }
+            },
+            {
+              "id": "S3008",
+              "name": "BucketPolicyDoesNotEnforceTLS",
+              "shortDescription": {
+                "text": "Bucket policy does not enforce TLS"
+              },
+              "fullDescription": {
+                "text": "The bucket policy has no Deny for requests where aws:SecureTransport is false, so clients can read and write over plain HTTP."
+              },
+              "help": {
+                "text": "Add a statement: Effect Deny, Principal \"*\", Action \"s3:*\", Resource the bucket and bucket/*, Condition {\"Bool\": {\"aws:SecureTransport\": \"false\"}}.\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+                "markdown": "**Remediation:** Add a statement: Effect Deny, Principal \"*\", Action \"s3:*\", Resource the bucket and bucket/*, Condition {\"Bool\": {\"aws:SecureTransport\": \"false\"}}.\n\n- <https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#s3008",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "s3"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": [
+                  "CIS AWS Foundations - S3 'deny HTTP requests' control"
+                ]
+              }
+            },
+            {
+              "id": "TRU001",
+              "name": "RoleCanBeAssumedByAnyAWSPrincipal",
+              "shortDescription": {
+                "text": "Role can be assumed by any AWS principal"
+              },
+              "fullDescription": {
+                "text": "The role's trust policy allows Principal '*' (any AWS account in the world) without a condition that pins it to your organisation or account. Anyone with an AWS account can call sts:AssumeRole on it."
+              },
+              "help": {
+                "text": "Name the specific account or role ARNs that need access, or add a condition such as aws:PrincipalOrgID / aws:PrincipalAccount. Never rely on the role name being secret.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html",
+                "markdown": "**Remediation:** Name the specific account or role ARNs that need access, or add a condition such as aws:PrincipalOrgID / aws:PrincipalAccount. Never rely on the role name being secret.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#tru001",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "trust",
+                  "T1078.004",
+                  "T1199"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "TRU002",
+              "name": "CrossAccountTrustWithoutStsExternalId",
+              "shortDescription": {
+                "text": "Cross-account trust without sts:ExternalId"
+              },
+              "fullDescription": {
+                "text": "The role trusts another AWS account without an sts:ExternalId (or organisation) condition. For third-party integrations this exposes you to the 'confused deputy' problem: another customer of the same vendor could trick it into accessing your role. Trusting an account root also delegates the decision to every admin in that account."
+              },
+              "help": {
+                "text": "For vendors, require the unique sts:ExternalId they issue you. For your own accounts, trust specific role ARNs and/or add aws:PrincipalOrgID.\n\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html",
+                "markdown": "**Remediation:** For vendors, require the unique sts:ExternalId they issue you. For your own accounts, trust specific role ARNs and/or add aws:PrincipalOrgID.\n\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#tru002",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "trust",
+                  "T1199"
+                ],
+                "precision": "high",
+                "problem.severity": "warning",
+                "security-severity": "5.5",
+                "cis": []
+              }
+            },
+            {
+              "id": "TRU003",
+              "name": "OverBroadFederatedOIDCSAMLTrust",
+              "shortDescription": {
+                "text": "Over-broad federated (OIDC/SAML) trust"
+              },
+              "fullDescription": {
+                "text": "The role trusts a web identity or SAML provider without pinning which identities may assume it. The classic case is GitHub Actions OIDC without a token.actions.githubusercontent.com:sub condition: any workflow in any repository on GitHub can then obtain credentials for the role."
+              },
+              "help": {
+                "text": "For GitHub, add StringEquals/StringLike on token.actions.githubusercontent.com:sub naming your repository and branch or environment (for example 'repo:my-org/my-repo:ref:refs/heads/main') and on ...:aud = 'sts.amazonaws.com'. For other providers, condition on the provider's audience and subject claims.\n\n- https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+                "markdown": "**Remediation:** For GitHub, add StringEquals/StringLike on token.actions.githubusercontent.com:sub naming your repository and branch or environment (for example 'repo:my-org/my-repo:ref:refs/heads/main') and on ...:aud = 'sts.amazonaws.com'. For other providers, condition on the provider's audience and subject claims.\n\n- <https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services>\n- <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html>"
+              },
+              "helpUri": "https://github.com/elsyian/iamwarden/blob/main/docs/checks.md#tru003",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aws",
+                  "trust",
+                  "T1078.004",
+                  "T1199"
+                ],
+                "precision": "high",
+                "problem.severity": "error",
+                "security-severity": "9.5",
+                "cis": []
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CRD002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "root account does not have MFA"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "root account",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:root",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "16a5dbdb792cb473"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:root"
+          }
+        },
+        {
+          "ruleId": "CRD003",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "root account has active access key(s): 1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "root account",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:root",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "7d05b64a76c71820"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:root"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "role/ops-deploy can escalate via PutRolePolicy (PE-12)\n- PE-12 (iam:PutRolePolicy): Write an inline *:* policy onto a role you are, or can assume.\n- targets: role/ops-deploy\n- impact: administrator access\n- granted by: Allow iam:PutRolePolicy, iam:GetRolePolicy on arn:aws:iam::111122223333:role/ops-deploy [deploy (inline)]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 326
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/ops-deploy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/ops-deploy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "f1ee991ccc937105"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:role/ops-deploy"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/bob.dev can escalate via CreatePolicyVersion (PE-01)\n- PE-01 (iam:CreatePolicyVersion): Publish a new default version of a customer-managed policy attached to yourself that allows *:*.\n- targets: policy/DevelopersPolicy, policy/CiDeployPolicy, policy/ContractorAccess, policy/ReleaseManagerPolicy, policy/VendorMonitoringRead, policy/WebDeployPolicy\n- impact: administrator access\n- granted by: Allow iam:CreatePolicyVersion, iam:GetPolicy on arn:aws:iam::111122223333:policy/* [dev-self-service (inline)]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/bob.dev",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/bob.dev",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "207f1782e6ddaced"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/bob.dev"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/bob.dev can escalate via SetDefaultPolicyVersion (PE-02)\n- PE-02 (iam:SetDefaultPolicyVersion): Roll a customer-managed policy back to an older, more permissive version.\n- targets: policy/DevelopersPolicy\n- impact: administrator access\n- granted by: Allow iam:GetPolicyVersion, iam:ListPolicyVersions, iam:SetDefaultPolicyVersion on arn:aws:iam::111122223333:policy/DevelopersPolicy [DevelopersPolicy via group Developers]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/bob.dev",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/bob.dev",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "93895b6b9148c224"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/bob.dev"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/carol.ci can escalate via PassRole to Lambda (invoke) (PE-15)\n- PE-15 (iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction): Create a Lambda function running as a privileged role and invoke it.\n- targets: role/lambda-admin-exec (admin-equivalent)\n- impact: administrator access\n- granted by: Allow iam:PassRole on * [CiDeployPolicy]\n- granted by: Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/carol.ci",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/carol.ci",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "d9a284731653e998"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/carol.ci"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/carol.ci can escalate via UpdateFunctionCode (PE-17)\n- PE-17 (lambda:UpdateFunctionCode): Replace the code of an existing Lambda function that runs as a privileged role.\n- targets: role/lambda-admin-exec (admin-equivalent)\n- impact: administrator access\n- granted by: Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/carol.ci",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/carol.ci",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "0bca85040d7c333d"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/carol.ci"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/dave.contractor can escalate via UpdateFunctionCode (PE-17)\n- PE-17 (lambda:UpdateFunctionCode): Replace the code of an existing Lambda function that runs as a privileged role.\n- targets: role/lambda-admin-exec (admin-equivalent)\n- impact: administrator access\n- granted by: Allow NotAction iam:*, organizations:* on * [ContractorAccess]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/dave.contractor",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/dave.contractor",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "9c59e30b184ef5e4"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/dave.contractor"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/erin.analyst can escalate via AttachUserPolicy (PE-07)\n- PE-07 (iam:AttachUserPolicy): Attach AdministratorAccess (or any policy) to yourself.\n- targets: user/erin.analyst\n- impact: administrator access\n- granted by: Allow iam:AttachUserPolicy, iam:DetachUserPolicy, iam:ListAttachedUserPolicies on arn:aws:iam::111122223333:user/${aws:username} [self-manage (inline)]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/erin.analyst",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/erin.analyst",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "caad41e75db04d54"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/erin.analyst"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/heidi.support can escalate via AddUserToGroup (PE-13)\n- PE-13 (iam:AddUserToGroup): Add yourself to a more privileged group.\n- targets: group/Admins (admin-equivalent)\n- impact: administrator access\n- granted by: Allow iam:AddUserToGroup on arn:aws:iam::111122223333:group/* [support-tools (inline) via group Support]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 186
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/heidi.support",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/heidi.support",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "3b39c356f4b02fa7"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/heidi.support"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/ivan.helpdesk can escalate via CreateAccessKey (PE-04)\n- PE-04 (iam:CreateAccessKey): Create a new access key for another user and act as them.\n- targets: user/alice.admin (admin-equivalent), user/bob.dev, user/carol.ci, user/dave.contractor, user/erin.analyst, user/frank.legacy and 3 more\n- impact: administrator access\n- granted by: Allow iam:CreateAccessKey, iam:ListAccessKeys, iam:UpdateAccessKey on arn:aws:iam::111122223333:user/* [key-rotation (inline)]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 154
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/ivan.helpdesk",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/ivan.helpdesk",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "244bd2db71627767"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/ivan.helpdesk"
+          }
+        },
+        {
+          "ruleId": "IAM005",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "user/judy.release can escalate via PassRole to CloudFormation (PE-20)\n- PE-20 (iam:PassRole + cloudformation:CreateStack): Create a CloudFormation stack that runs as a privileged role and provisions whatever you like.\n- targets: role/cfn-provisioner (admin-equivalent)\n- impact: administrator access\n- granted by: Allow iam:PassRole on arn:aws:iam::111122223333:role/cfn-* [ReleaseManagerPolicy]\n- granted by: Allow cloudformation:CreateStack, cloudformation:UpdateStack, cloudformation:Describe* on * [ReleaseManagerPolicy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 199
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/judy.release",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/judy.release",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "d9ac567b90997327"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/judy.release"
+          }
+        },
+        {
+          "ruleId": "IAM006",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "user/grace.ops can reach administrator access in 2 steps\n- user/grace.ops --[sts:AssumeRole]--> role/ops-deploy\n- role/ops-deploy --[PE-12 PutRolePolicy]--> admin-equivalent"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 126
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/grace.ops",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/grace.ops",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "59c09ae23d211b81"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:user/grace.ops"
+          }
+        },
+        {
+          "ruleId": "S3001",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "bucket/acme-uploads policy grants public read and write access (s3:PutObject, s3:GetObject)\n- Allow s3:PutObject, s3:GetObject for Principal AWS * on arn:aws:s3:::acme-uploads/* (conditional on aws:SecureTransport) [acme-uploads bucket policy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-uploads/policy.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-uploads",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-uploads",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "3df6d87733baae64"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:s3:::acme-uploads"
+          }
+        },
+        {
+          "ruleId": "S3002",
+          "ruleIndex": 13,
+          "level": "error",
+          "message": {
+            "text": "bucket/acme-exports ACL grants WRITE to AuthenticatedUsers (any AWS account)\n- grantee http://acs.amazonaws.com/groups/global/AuthenticatedUsers"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/acl.json"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "adaf75780cba1cea"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "TRU001",
+          "ruleIndex": 20,
+          "level": "error",
+          "message": {
+            "text": "role/debug-access trusts any AWS principal ('*')\n- Allow sts:AssumeRole for Principal AWS * [debug-access trust policy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 444
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/debug-access",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/debug-access",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "8ce33ab9c6aff0dd"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:role/debug-access"
+          }
+        },
+        {
+          "ruleId": "TRU003",
+          "ruleIndex": 22,
+          "level": "error",
+          "message": {
+            "text": "role/github-actions-deploy trusts GitHub Actions OIDC with no 'sub' condition - any GitHub repository can assume it\n- Allow sts:AssumeRoleWithWebIdentity for Principal Federated arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com (conditional on token.actions.githubusercontent.com:aud) [github-actions-deploy trust policy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 409
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/github-actions-deploy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/github-actions-deploy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "f864d655d902bbc4"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "severity": "critical",
+            "resource": "arn:aws:iam::111122223333:role/github-actions-deploy"
+          }
+        },
+        {
+          "ruleId": "CRD001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "user/bob.dev has a console password and no MFA"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/bob.dev",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/bob.dev",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "dd7dba9ae041d53b"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:iam::111122223333:user/bob.dev"
+          }
+        },
+        {
+          "ruleId": "CRD001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "user/frank.legacy has a console password and no MFA"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "a78d17070e007e4d"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "IAM001",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "user/alice.admin has full administrator access (Allow * on *)\n- Allow * on * [AdministratorAccess via group Admins]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/alice.admin",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/alice.admin",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "3588906f72076416"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:iam::111122223333:user/alice.admin"
+          }
+        },
+        {
+          "ruleId": "IAM002",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "policy/ContractorAccess allows everything except iam:*, organizations:*\n- Allow NotAction iam:*, organizations:* on * [ContractorAccess]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 891
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy/ContractorAccess",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:policy/ContractorAccess",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "210a451581b63e86"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:iam::111122223333:policy/ContractorAccess"
+          }
+        },
+        {
+          "ruleId": "S3001",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "bucket/acme-public policy grants public read access (s3:GetObject)\n- Allow s3:GetObject for Principal AWS * on arn:aws:s3:::acme-public/* [acme-public bucket policy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-public/policy.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-public",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-public",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "8e70531b78acdf1e"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:s3:::acme-public"
+          }
+        },
+        {
+          "ruleId": "S3002",
+          "ruleIndex": 13,
+          "level": "error",
+          "message": {
+            "text": "bucket/acme-exports ACL grants READ to AllUsers (everyone)\n- grantee http://acs.amazonaws.com/groups/global/AllUsers"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/acl.json"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "bc4d0b58eee18d83"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "severity": "high",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "CRD004",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "user/carol.ci access key 1 is 672 days old"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/carol.ci",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/carol.ci",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "daddb0e2beab2ebd"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/carol.ci"
+          }
+        },
+        {
+          "ruleId": "CRD004",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "user/dave.contractor access key 1 is 196 days old"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/dave.contractor",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/dave.contractor",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "b400f62aaf369450"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/dave.contractor"
+          }
+        },
+        {
+          "ruleId": "CRD004",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "user/frank.legacy access key 1 is 710 days old"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "294977ff0db415bc"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "CRD004",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "user/frank.legacy access key 2 is 671 days old"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "dd3ff1fe96fe7991"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "CRD005",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "user/frank.legacy access key 1 last used 622 days ago"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "65a2819728b6f7ca"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "CRD006",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "user/frank.legacy was last active 622 days ago but has 2 active key(s)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "1aac80ed172b5095"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "IAM001",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "role/cfn-provisioner has full administrator access (Allow * on *)\n- Allow * on * [AdministratorAccess]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 474
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/cfn-provisioner",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/cfn-provisioner",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "b22c4b4afa96563b"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:role/cfn-provisioner"
+          }
+        },
+        {
+          "ruleId": "IAM001",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "role/lambda-admin-exec has full administrator access (Allow * on *)\n- Allow * on * [AdministratorAccess]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 296
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/lambda-admin-exec",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/lambda-admin-exec",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "35b1d442d25828b1"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:role/lambda-admin-exec"
+          }
+        },
+        {
+          "ruleId": "IAM003",
+          "ruleIndex": 8,
+          "level": "warning",
+          "message": {
+            "text": "policy/CiDeployPolicy allows lambda:UpdateFunctionCode, iam:PassRole on every resource\n- Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]\n- Allow iam:PassRole on * [CiDeployPolicy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 726
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy/CiDeployPolicy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:policy/CiDeployPolicy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "2690d684be256ba7"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:policy/CiDeployPolicy"
+          }
+        },
+        {
+          "ruleId": "S3003",
+          "ruleIndex": 14,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-exports Block Public Access has IgnorePublicAcls, RestrictPublicBuckets disabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/public-access-block.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "77942b008b866ab4"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "S3003",
+          "ruleIndex": 14,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-public has no Block Public Access configuration"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-public/public-access-block.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-public",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-public",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "3e777e964e360488"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-public"
+          }
+        },
+        {
+          "ruleId": "S3003",
+          "ruleIndex": 14,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-uploads Block Public Access has BlockPublicPolicy, RestrictPublicBuckets disabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-uploads/public-access-block.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-uploads",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-uploads",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "82c95aa3920efcbc"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-uploads"
+          }
+        },
+        {
+          "ruleId": "S3004",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "account 111122223333 has no account-level Block Public Access"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/account-public-access-block.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "account/111122223333",
+                  "fullyQualifiedName": "arn:aws:s3::111122223333:account",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "f58754f6b4e76353"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3::111122223333:account"
+          }
+        },
+        {
+          "ruleId": "S3008",
+          "ruleIndex": 19,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-exports has no bucket policy, so plain-HTTP requests are not denied"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/policy.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "7d1798b2c75af14e"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "S3008",
+          "ruleIndex": 19,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-public policy has no Deny for aws:SecureTransport=false"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-public/policy.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-public",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-public",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "23b78f0b34555d8f"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-public"
+          }
+        },
+        {
+          "ruleId": "S3008",
+          "ruleIndex": 19,
+          "level": "warning",
+          "message": {
+            "text": "bucket/acme-uploads policy has no Deny for aws:SecureTransport=false"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-uploads/policy.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-uploads",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-uploads",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "c845947f9538ad10"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:s3:::acme-uploads"
+          }
+        },
+        {
+          "ruleId": "TRU002",
+          "ruleIndex": 21,
+          "level": "warning",
+          "message": {
+            "text": "role/vendor-monitoring trusts account 444455556666 without sts:ExternalId\n- Allow sts:AssumeRole for Principal AWS arn:aws:iam::444455556666:root [vendor-monitoring trust policy]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 379
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/vendor-monitoring",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/vendor-monitoring",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "5bab0a53a93c4035"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "severity": "medium",
+            "resource": "arn:aws:iam::111122223333:role/vendor-monitoring"
+          }
+        },
+        {
+          "ruleId": "CRD005",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "user/dave.contractor access key 1 has never been used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/dave.contractor",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/dave.contractor",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "d1bfb6031f581c0c"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/dave.contractor"
+          }
+        },
+        {
+          "ruleId": "CRD005",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "user/frank.legacy access key 2 has never been used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/credential-report.csv"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/frank.legacy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/frank.legacy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "5711e8d1b5745b35"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/frank.legacy"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "group/Support has inline policies: support-tools"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 245
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "group/Support",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:group/Support",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "c97e26858a0b5e59"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:group/Support"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "role/app-instance has inline policies: app"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 504
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/app-instance",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/app-instance",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "14e46633d9eb5ad7"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:role/app-instance"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "role/ops-deploy has inline policies: deploy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 326
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "role/ops-deploy",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:role/ops-deploy",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "aeaabde01b90debb"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:role/ops-deploy"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "user/bob.dev has inline policies: dev-self-service"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/bob.dev",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/bob.dev",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "b0a4bc246b07a2c0"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/bob.dev"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "user/erin.analyst has inline policies: self-manage"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/erin.analyst",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/erin.analyst",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "51a845d5b03e4f35"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/erin.analyst"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "user/grace.ops has inline policies: ops-access"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 126
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/grace.ops",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/grace.ops",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "1f9e11c4281cfc23"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/grace.ops"
+          }
+        },
+        {
+          "ruleId": "IAM004",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "user/ivan.helpdesk has inline policies: key-rotation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/iam/account-authorization-details.json"
+                },
+                "region": {
+                  "startLine": 154
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user/ivan.helpdesk",
+                  "fullyQualifiedName": "arn:aws:iam::111122223333:user/ivan.helpdesk",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "c0568dea946a0b5c"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:iam::111122223333:user/ivan.helpdesk"
+          }
+        },
+        {
+          "ruleId": "S3005",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "bucket/acme-exports has no default encryption"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/encryption.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "a69097e6721dbc99"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "S3006",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "bucket/acme-exports versioning is suspended"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/versioning.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "603f903ec63a9c3a"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "S3006",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "bucket/acme-public versioning is never enabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-public/versioning.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-public",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-public",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "ef4901e6b3de3a80"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:s3:::acme-public"
+          }
+        },
+        {
+          "ruleId": "S3007",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "bucket/acme-exports has access logging disabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-exports/logging.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-exports",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "544b067520d2bf98"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:s3:::acme-exports"
+          }
+        },
+        {
+          "ruleId": "S3007",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "bucket/acme-public has access logging disabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/vulnerable-account/s3/buckets/acme-public/logging.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bucket/acme-public",
+                  "fullyQualifiedName": "arn:aws:s3:::acme-public",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iamwardenFinding/v1": "114dc23bbfadb5fe"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "severity": "low",
+            "resource": "arn:aws:s3:::acme-public"
+          }
+        }
+      ],
+      "columnKind": "utf16CodeUnits"
+    }
+  ]
+}

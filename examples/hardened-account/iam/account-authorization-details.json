@@ -1,0 +1,322 @@
+{
+    "UserDetailList": [
+        {
+            "Path": "/",
+            "UserName": "ana.lopez",
+            "UserId": "AIDA0006EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:user/ana.lopez",
+            "CreateDate": "2025-01-20T11:02:13+00:00",
+            "UserPolicyList": [],
+            "GroupList": [
+                "Engineers"
+            ],
+            "AttachedManagedPolicies": [],
+            "Tags": []
+        },
+        {
+            "Path": "/",
+            "UserName": "tom.reed",
+            "UserId": "AIDA0007EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:user/tom.reed",
+            "CreateDate": "2025-01-20T11:02:13+00:00",
+            "UserPolicyList": [],
+            "GroupList": [
+                "Engineers"
+            ],
+            "AttachedManagedPolicies": [],
+            "Tags": []
+        }
+    ],
+    "GroupDetailList": [
+        {
+            "Path": "/",
+            "GroupName": "Engineers",
+            "GroupId": "AGPA0005EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:group/Engineers",
+            "CreateDate": "2025-01-14T09:30:00+00:00",
+            "GroupPolicyList": [],
+            "AttachedManagedPolicies": [
+                {
+                    "PolicyName": "EngineerAccess",
+                    "PolicyArn": "arn:aws:iam::777788889999:policy/EngineerAccess"
+                }
+            ]
+        }
+    ],
+    "RoleDetailList": [
+        {
+            "Path": "/",
+            "RoleName": "github-deploy",
+            "RoleId": "AROA0008EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:role/github-deploy",
+            "CreateDate": "2025-03-02T14:45:00+00:00",
+            "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                            "Federated": "arn:aws:iam::777788889999:oidc-provider/token.actions.githubusercontent.com"
+                        },
+                        "Action": "sts:AssumeRoleWithWebIdentity",
+                        "Condition": {
+                            "StringEquals": {
+                                "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                                "token.actions.githubusercontent.com:sub": "repo:northwind-example/web:environment:production"
+                            }
+                        }
+                    }
+                ]
+            },
+            "Description": "",
+            "InstanceProfileList": [],
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+                {
+                    "PolicyName": "SiteDeploy",
+                    "PolicyArn": "arn:aws:iam::777788889999:policy/SiteDeploy"
+                }
+            ],
+            "Tags": [],
+            "RoleLastUsed": {}
+        },
+        {
+            "Path": "/",
+            "RoleName": "vendor-audit",
+            "RoleId": "AROA0009EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:role/vendor-audit",
+            "CreateDate": "2025-03-02T14:45:00+00:00",
+            "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                            "AWS": "arn:aws:iam::444455556666:root"
+                        },
+                        "Action": "sts:AssumeRole",
+                        "Condition": {
+                            "StringEquals": {
+                                "sts:ExternalId": "nw-7f3c2a91"
+                            }
+                        }
+                    }
+                ]
+            },
+            "Description": "",
+            "InstanceProfileList": [],
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+                {
+                    "PolicyName": "VendorAuditRead",
+                    "PolicyArn": "arn:aws:iam::777788889999:policy/VendorAuditRead"
+                }
+            ],
+            "Tags": [],
+            "RoleLastUsed": {}
+        },
+        {
+            "Path": "/",
+            "RoleName": "worker",
+            "RoleId": "AROA0010EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:role/worker",
+            "CreateDate": "2025-03-02T14:45:00+00:00",
+            "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                            "Service": "ecs-tasks.amazonaws.com"
+                        },
+                        "Action": "sts:AssumeRole"
+                    }
+                ]
+            },
+            "Description": "",
+            "InstanceProfileList": [],
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+                {
+                    "PolicyName": "WorkerAccess",
+                    "PolicyArn": "arn:aws:iam::777788889999:policy/WorkerAccess"
+                }
+            ],
+            "Tags": [],
+            "RoleLastUsed": {}
+        }
+    ],
+    "Policies": [
+        {
+            "PolicyName": "EngineerAccess",
+            "PolicyId": "ANPA0001EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:policy/EngineerAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 1,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2025-02-03T10:15:00+00:00",
+            "UpdateDate": "2025-02-03T10:15:00+00:00",
+            "PolicyVersionList": [
+                {
+                    "Document": {
+                        "Version": "2012-10-17",
+                        "Statement": [
+                            {
+                                "Sid": "Observe",
+                                "Effect": "Allow",
+                                "Action": [
+                                    "ec2:Describe*",
+                                    "ecs:Describe*",
+                                    "ecs:List*",
+                                    "logs:GetLogEvents",
+                                    "logs:FilterLogEvents",
+                                    "cloudwatch:GetMetricData"
+                                ],
+                                "Resource": "*"
+                            },
+                            {
+                                "Sid": "AppData",
+                                "Effect": "Allow",
+                                "Action": [
+                                    "s3:GetObject",
+                                    "s3:ListBucket"
+                                ],
+                                "Resource": [
+                                    "arn:aws:s3:::nw-app-data",
+                                    "arn:aws:s3:::nw-app-data/*"
+                                ]
+                            },
+                            {
+                                "Sid": "SelfService",
+                                "Effect": "Allow",
+                                "Action": [
+                                    "iam:ChangePassword",
+                                    "iam:GetUser"
+                                ],
+                                "Resource": "arn:aws:iam::777788889999:user/${aws:username}"
+                            }
+                        ]
+                    },
+                    "VersionId": "v1",
+                    "IsDefaultVersion": true,
+                    "CreateDate": "2025-02-03T10:15:00+00:00"
+                }
+            ]
+        },
+        {
+            "PolicyName": "SiteDeploy",
+            "PolicyId": "ANPA0002EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:policy/SiteDeploy",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 1,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2025-02-03T10:15:00+00:00",
+            "UpdateDate": "2025-02-03T10:15:00+00:00",
+            "PolicyVersionList": [
+                {
+                    "Document": {
+                        "Version": "2012-10-17",
+                        "Statement": [
+                            {
+                                "Sid": "UploadRelease",
+                                "Effect": "Allow",
+                                "Action": [
+                                    "s3:PutObject",
+                                    "s3:ListBucket"
+                                ],
+                                "Resource": [
+                                    "arn:aws:s3:::nw-app-data",
+                                    "arn:aws:s3:::nw-app-data/releases/*"
+                                ]
+                            },
+                            {
+                                "Sid": "RollService",
+                                "Effect": "Allow",
+                                "Action": "ecs:UpdateService",
+                                "Resource": "arn:aws:ecs:eu-west-2:777788889999:service/prod/web"
+                            }
+                        ]
+                    },
+                    "VersionId": "v1",
+                    "IsDefaultVersion": true,
+                    "CreateDate": "2025-02-03T10:15:00+00:00"
+                }
+            ]
+        },
+        {
+            "PolicyName": "VendorAuditRead",
+            "PolicyId": "ANPA0003EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:policy/VendorAuditRead",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 1,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2025-02-03T10:15:00+00:00",
+            "UpdateDate": "2025-02-03T10:15:00+00:00",
+            "PolicyVersionList": [
+                {
+                    "Document": {
+                        "Version": "2012-10-17",
+                        "Statement": [
+                            {
+                                "Effect": "Allow",
+                                "Action": [
+                                    "config:Describe*",
+                                    "config:Get*",
+                                    "cloudtrail:DescribeTrails",
+                                    "guardduty:GetFindings"
+                                ],
+                                "Resource": "*"
+                            }
+                        ]
+                    },
+                    "VersionId": "v1",
+                    "IsDefaultVersion": true,
+                    "CreateDate": "2025-02-03T10:15:00+00:00"
+                }
+            ]
+        },
+        {
+            "PolicyName": "WorkerAccess",
+            "PolicyId": "ANPA0004EXAMPLE7Q2ZK9",
+            "Arn": "arn:aws:iam::777788889999:policy/WorkerAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 1,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2025-02-03T10:15:00+00:00",
+            "UpdateDate": "2025-02-03T10:15:00+00:00",
+            "PolicyVersionList": [
+                {
+                    "Document": {
+                        "Version": "2012-10-17",
+                        "Statement": [
+                            {
+                                "Effect": "Allow",
+                                "Action": [
+                                    "sqs:ReceiveMessage",
+                                    "sqs:DeleteMessage"
+                                ],
+                                "Resource": "arn:aws:sqs:eu-west-2:777788889999:jobs"
+                            },
+                            {
+                                "Effect": "Allow",
+                                "Action": "s3:GetObject",
+                                "Resource": "arn:aws:s3:::nw-app-data/*"
+                            }
+                        ]
+                    },
+                    "VersionId": "v1",
+                    "IsDefaultVersion": true,
+                    "CreateDate": "2025-02-03T10:15:00+00:00"
+                }
+            ]
+        }
+    ]
+}

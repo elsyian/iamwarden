@@ -1,0 +1,1404 @@
+{
+  "tool": {
+    "name": "iamwarden",
+    "version": "0.1.0"
+  },
+  "account_id": "111122223333",
+  "as_of": "2026-12-15T09:00:00+00:00",
+  "export_dir": "examples/vulnerable-account",
+  "scope": {
+    "users": 10,
+    "groups": 4,
+    "roles": 8,
+    "customer_managed_policies": 6,
+    "buckets": 4,
+    "checks": 23
+  },
+  "summary": {
+    "critical": 17,
+    "high": 6,
+    "medium": 17,
+    "low": 14,
+    "info": 0,
+    "total": 54
+  },
+  "findings": [
+    {
+      "id": "CRD002",
+      "fingerprint": "16a5dbdb792cb473",
+      "title": "Root account without MFA",
+      "severity": "critical",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:root",
+      "label": "root account",
+      "message": "root account does not have MFA",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Enable MFA on the root user (a hardware or passkey FIDO2 authenticator is best), store it securely, and stop using root for everyday tasks.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.5 (MFA enabled for the root user)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD003",
+      "fingerprint": "7d05b64a76c71820",
+      "title": "Root account has active access keys",
+      "severity": "critical",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:root",
+      "label": "root account",
+      "message": "root account has active access key(s): 1",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Delete the root access keys and use IAM roles for automation instead.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.4 (no root user access key exists)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "f1ee991ccc937105",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:role/ops-deploy",
+      "label": "role/ops-deploy",
+      "message": "role/ops-deploy can escalate via PutRolePolicy (PE-12)",
+      "details": [
+        "PE-12 (iam:PutRolePolicy): Write an inline *:* policy onto a role you are, or can assume.",
+        "targets: role/ops-deploy",
+        "impact: administrator access",
+        "granted by: Allow iam:PutRolePolicy, iam:GetRolePolicy on arn:aws:iam::111122223333:role/ops-deploy [deploy (inline)]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "207f1782e6ddaced",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/bob.dev",
+      "label": "user/bob.dev",
+      "message": "user/bob.dev can escalate via CreatePolicyVersion (PE-01)",
+      "details": [
+        "PE-01 (iam:CreatePolicyVersion): Publish a new default version of a customer-managed policy attached to yourself that allows *:*.",
+        "targets: policy/DevelopersPolicy, policy/CiDeployPolicy, policy/ContractorAccess, policy/ReleaseManagerPolicy, policy/VendorMonitoringRead, policy/WebDeployPolicy",
+        "impact: administrator access",
+        "granted by: Allow iam:CreatePolicyVersion, iam:GetPolicy on arn:aws:iam::111122223333:policy/* [dev-self-service (inline)]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "93895b6b9148c224",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/bob.dev",
+      "label": "user/bob.dev",
+      "message": "user/bob.dev can escalate via SetDefaultPolicyVersion (PE-02)",
+      "details": [
+        "PE-02 (iam:SetDefaultPolicyVersion): Roll a customer-managed policy back to an older, more permissive version.",
+        "targets: policy/DevelopersPolicy",
+        "impact: administrator access",
+        "granted by: Allow iam:GetPolicyVersion, iam:ListPolicyVersions, iam:SetDefaultPolicyVersion on arn:aws:iam::111122223333:policy/DevelopersPolicy [DevelopersPolicy via group Developers]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "d9a284731653e998",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/carol.ci",
+      "label": "user/carol.ci",
+      "message": "user/carol.ci can escalate via PassRole to Lambda (invoke) (PE-15)",
+      "details": [
+        "PE-15 (iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction): Create a Lambda function running as a privileged role and invoke it.",
+        "targets: role/lambda-admin-exec (admin-equivalent)",
+        "impact: administrator access",
+        "granted by: Allow iam:PassRole on * [CiDeployPolicy]",
+        "granted by: Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "0bca85040d7c333d",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/carol.ci",
+      "label": "user/carol.ci",
+      "message": "user/carol.ci can escalate via UpdateFunctionCode (PE-17)",
+      "details": [
+        "PE-17 (lambda:UpdateFunctionCode): Replace the code of an existing Lambda function that runs as a privileged role.",
+        "targets: role/lambda-admin-exec (admin-equivalent)",
+        "impact: administrator access",
+        "granted by: Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "9c59e30b184ef5e4",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/dave.contractor",
+      "label": "user/dave.contractor",
+      "message": "user/dave.contractor can escalate via UpdateFunctionCode (PE-17)",
+      "details": [
+        "PE-17 (lambda:UpdateFunctionCode): Replace the code of an existing Lambda function that runs as a privileged role.",
+        "targets: role/lambda-admin-exec (admin-equivalent)",
+        "impact: administrator access",
+        "granted by: Allow NotAction iam:*, organizations:* on * [ContractorAccess]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "caad41e75db04d54",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/erin.analyst",
+      "label": "user/erin.analyst",
+      "message": "user/erin.analyst can escalate via AttachUserPolicy (PE-07)",
+      "details": [
+        "PE-07 (iam:AttachUserPolicy): Attach AdministratorAccess (or any policy) to yourself.",
+        "targets: user/erin.analyst",
+        "impact: administrator access",
+        "granted by: Allow iam:AttachUserPolicy, iam:DetachUserPolicy, iam:ListAttachedUserPolicies on arn:aws:iam::111122223333:user/${aws:username} [self-manage (inline)]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "3b39c356f4b02fa7",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/heidi.support",
+      "label": "user/heidi.support",
+      "message": "user/heidi.support can escalate via AddUserToGroup (PE-13)",
+      "details": [
+        "PE-13 (iam:AddUserToGroup): Add yourself to a more privileged group.",
+        "targets: group/Admins (admin-equivalent)",
+        "impact: administrator access",
+        "granted by: Allow iam:AddUserToGroup on arn:aws:iam::111122223333:group/* [support-tools (inline) via group Support]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "244bd2db71627767",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/ivan.helpdesk",
+      "label": "user/ivan.helpdesk",
+      "message": "user/ivan.helpdesk can escalate via CreateAccessKey (PE-04)",
+      "details": [
+        "PE-04 (iam:CreateAccessKey): Create a new access key for another user and act as them.",
+        "targets: user/alice.admin (admin-equivalent), user/bob.dev, user/carol.ci, user/dave.contractor, user/erin.analyst, user/frank.legacy and 3 more",
+        "impact: administrator access",
+        "granted by: Allow iam:CreateAccessKey, iam:ListAccessKeys, iam:UpdateAccessKey on arn:aws:iam::111122223333:user/* [key-rotation (inline)]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM005",
+      "fingerprint": "d9ac567b90997327",
+      "title": "Privilege escalation path",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/judy.release",
+      "label": "user/judy.release",
+      "message": "user/judy.release can escalate via PassRole to CloudFormation (PE-20)",
+      "details": [
+        "PE-20 (iam:PassRole + cloudformation:CreateStack): Create a CloudFormation stack that runs as a privileged role and provisions whatever you like.",
+        "targets: role/cfn-provisioner (admin-equivalent)",
+        "impact: administrator access",
+        "granted by: Allow iam:PassRole on arn:aws:iam::111122223333:role/cfn-* [ReleaseManagerPolicy]",
+        "granted by: Allow cloudformation:CreateStack, cloudformation:UpdateStack, cloudformation:Describe* on * [ReleaseManagerPolicy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Remove the permission, or scope its Resource to ARNs that cannot lead to more access (e.g. iam:PassRole only on the specific application roles). Use permissions boundaries for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1098",
+        "T1098.001",
+        "T1098.003",
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "IAM006",
+      "fingerprint": "59c09ae23d211b81",
+      "title": "Indirect path to admin through role assumption",
+      "severity": "critical",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/grace.ops",
+      "label": "user/grace.ops",
+      "message": "user/grace.ops can reach administrator access in 2 steps",
+      "details": [
+        "user/grace.ops --[sts:AssumeRole]--> role/ops-deploy",
+        "role/ops-deploy --[PE-12 PutRolePolicy]--> admin-equivalent"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Break the chain at its weakest link: restrict who can assume the intermediate role (trust policy and identity-side sts:AssumeRole), or remove the escalation permission from the role itself.",
+      "references": [
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1548.005",
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "S3001",
+      "fingerprint": "3df6d87733baae64",
+      "title": "Bucket policy grants public access",
+      "severity": "critical",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-uploads",
+      "label": "bucket/acme-uploads",
+      "message": "bucket/acme-uploads policy grants public read and write access (s3:PutObject, s3:GetObject)",
+      "details": [
+        "Allow s3:PutObject, s3:GetObject for Principal AWS * on arn:aws:s3:::acme-uploads/* (conditional on aws:SecureTransport) [acme-uploads bucket policy]"
+      ],
+      "source_file": "s3/buckets/acme-uploads/policy.json",
+      "remediation": "Remove the public statement or restrict it with aws:SourceVpce, aws:PrincipalOrgID or similar. Serve public content through CloudFront with origin access control instead, and enable Block Public Access (RestrictPublicBuckets) on the account.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3002",
+      "fingerprint": "adaf75780cba1cea",
+      "title": "Bucket ACL grants access to everyone",
+      "severity": "critical",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports ACL grants WRITE to AuthenticatedUsers (any AWS account)",
+      "details": [
+        "grantee http://acs.amazonaws.com/groups/global/AuthenticatedUsers"
+      ],
+      "source_file": "s3/buckets/acme-exports/acl.json",
+      "remediation": "Remove the grant and set Object Ownership to 'Bucket owner enforced' so ACLs are disabled entirely; use bucket policies for access control.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "TRU001",
+      "fingerprint": "8ce33ab9c6aff0dd",
+      "title": "Role can be assumed by any AWS principal",
+      "severity": "critical",
+      "category": "trust",
+      "resource": "arn:aws:iam::111122223333:role/debug-access",
+      "label": "role/debug-access",
+      "message": "role/debug-access trusts any AWS principal ('*')",
+      "details": [
+        "Allow sts:AssumeRole for Principal AWS * [debug-access trust policy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Name the specific account or role ARNs that need access, or add a condition such as aws:PrincipalOrgID / aws:PrincipalAccount. Never rely on the role name being secret.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1078.004",
+        "T1199"
+      ]
+    },
+    {
+      "id": "TRU003",
+      "fingerprint": "f864d655d902bbc4",
+      "title": "Over-broad federated (OIDC/SAML) trust",
+      "severity": "critical",
+      "category": "trust",
+      "resource": "arn:aws:iam::111122223333:role/github-actions-deploy",
+      "label": "role/github-actions-deploy",
+      "message": "role/github-actions-deploy trusts GitHub Actions OIDC with no 'sub' condition - any GitHub repository can assume it",
+      "details": [
+        "Allow sts:AssumeRoleWithWebIdentity for Principal Federated arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com (conditional on token.actions.githubusercontent.com:aud) [github-actions-deploy trust policy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "For GitHub, add StringEquals/StringLike on token.actions.githubusercontent.com:sub naming your repository and branch or environment (for example 'repo:my-org/my-repo:ref:refs/heads/main') and on ...:aud = 'sts.amazonaws.com'. For other providers, condition on the provider's audience and subject claims.",
+      "references": [
+        "https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1078.004",
+        "T1199"
+      ]
+    },
+    {
+      "id": "CRD001",
+      "fingerprint": "dd7dba9ae041d53b",
+      "title": "Console password without MFA",
+      "severity": "high",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/bob.dev",
+      "label": "user/bob.dev",
+      "message": "user/bob.dev has a console password and no MFA",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Enforce MFA for every console user (ideally phishing-resistant FIDO2 keys), or move human access to IAM Identity Center and remove IAM user passwords entirely.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.10 (MFA for all IAM users with a console password)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD001",
+      "fingerprint": "a78d17070e007e4d",
+      "title": "Console password without MFA",
+      "severity": "high",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy has a console password and no MFA",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Enforce MFA for every console user (ideally phishing-resistant FIDO2 keys), or move human access to IAM Identity Center and remove IAM user passwords entirely.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.10 (MFA for all IAM users with a console password)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM001",
+      "fingerprint": "3588906f72076416",
+      "title": "Administrator-equivalent principal",
+      "severity": "high",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/alice.admin",
+      "label": "user/alice.admin",
+      "message": "user/alice.admin has full administrator access (Allow * on *)",
+      "details": [
+        "Allow * on * [AdministratorAccess via group Admins]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Grant least-privilege policies for day-to-day work. Keep admin access on a small number of roles that require MFA (or SSO) to assume, and remove AdministratorAccess from IAM users. IAM Access Analyzer policy generation can build a scoped policy from CloudTrail.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.16 (no full '*:*' administrative policies attached)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM002",
+      "fingerprint": "210a451581b63e86",
+      "title": "Allow statement uses NotAction",
+      "severity": "high",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:policy/ContractorAccess",
+      "label": "policy/ContractorAccess",
+      "message": "policy/ContractorAccess allows everything except iam:*, organizations:*",
+      "details": [
+        "Allow NotAction iam:*, organizations:* on * [ContractorAccess]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Replace NotAction with an explicit Action list. If the intent is 'everything except IAM', pair an explicit Allow with an explicit Deny instead.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "S3001",
+      "fingerprint": "8e70531b78acdf1e",
+      "title": "Bucket policy grants public access",
+      "severity": "high",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-public",
+      "label": "bucket/acme-public",
+      "message": "bucket/acme-public policy grants public read access (s3:GetObject)",
+      "details": [
+        "Allow s3:GetObject for Principal AWS * on arn:aws:s3:::acme-public/* [acme-public bucket policy]"
+      ],
+      "source_file": "s3/buckets/acme-public/policy.json",
+      "remediation": "Remove the public statement or restrict it with aws:SourceVpce, aws:PrincipalOrgID or similar. Serve public content through CloudFront with origin access control instead, and enable Block Public Access (RestrictPublicBuckets) on the account.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3002",
+      "fingerprint": "bc4d0b58eee18d83",
+      "title": "Bucket ACL grants access to everyone",
+      "severity": "high",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports ACL grants READ to AllUsers (everyone)",
+      "details": [
+        "grantee http://acs.amazonaws.com/groups/global/AllUsers"
+      ],
+      "source_file": "s3/buckets/acme-exports/acl.json",
+      "remediation": "Remove the grant and set Object Ownership to 'Bucket owner enforced' so ACLs are disabled entirely; use bucket policies for access control.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "CRD004",
+      "fingerprint": "daddb0e2beab2ebd",
+      "title": "Access key older than 90 days",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/carol.ci",
+      "label": "user/carol.ci",
+      "message": "user/carol.ci access key 1 is 672 days old",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.14 (access keys rotated every 90 days or less)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD004",
+      "fingerprint": "b400f62aaf369450",
+      "title": "Access key older than 90 days",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/dave.contractor",
+      "label": "user/dave.contractor",
+      "message": "user/dave.contractor access key 1 is 196 days old",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.14 (access keys rotated every 90 days or less)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD004",
+      "fingerprint": "294977ff0db415bc",
+      "title": "Access key older than 90 days",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy access key 1 is 710 days old",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.14 (access keys rotated every 90 days or less)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD004",
+      "fingerprint": "dd3ff1fe96fe7991",
+      "title": "Access key older than 90 days",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy access key 2 is 671 days old",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Rotate the key (create a new one, deploy it, deactivate then delete the old one), and prefer short-lived credentials from IAM roles, OIDC federation or IAM Identity Center.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.14 (access keys rotated every 90 days or less)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD005",
+      "fingerprint": "65a2819728b6f7ca",
+      "title": "Active access key unused",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy access key 1 last used 622 days ago",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Deactivate the key, wait to confirm nothing breaks, then delete it.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.12 (credentials unused for 45 days or more disabled; iamwarden uses 90 days)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD006",
+      "fingerprint": "1aac80ed172b5095",
+      "title": "Inactive user still has active access keys",
+      "severity": "medium",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy was last active 622 days ago but has 2 active key(s)",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Confirm with the owner, then deactivate the keys and delete or disable the user. Review inactive identities on a schedule.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM001",
+      "fingerprint": "b22c4b4afa96563b",
+      "title": "Administrator-equivalent principal",
+      "severity": "medium",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:role/cfn-provisioner",
+      "label": "role/cfn-provisioner",
+      "message": "role/cfn-provisioner has full administrator access (Allow * on *)",
+      "details": [
+        "Allow * on * [AdministratorAccess]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Grant least-privilege policies for day-to-day work. Keep admin access on a small number of roles that require MFA (or SSO) to assume, and remove AdministratorAccess from IAM users. IAM Access Analyzer policy generation can build a scoped policy from CloudTrail.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.16 (no full '*:*' administrative policies attached)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM001",
+      "fingerprint": "35b1d442d25828b1",
+      "title": "Administrator-equivalent principal",
+      "severity": "medium",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:role/lambda-admin-exec",
+      "label": "role/lambda-admin-exec",
+      "message": "role/lambda-admin-exec has full administrator access (Allow * on *)",
+      "details": [
+        "Allow * on * [AdministratorAccess]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Grant least-privilege policies for day-to-day work. Keep admin access on a small number of roles that require MFA (or SSO) to assume, and remove AdministratorAccess from IAM users. IAM Access Analyzer policy generation can build a scoped policy from CloudTrail.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.16 (no full '*:*' administrative policies attached)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM003",
+      "fingerprint": "2690d684be256ba7",
+      "title": "Sensitive action allowed on Resource '*'",
+      "severity": "medium",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:policy/CiDeployPolicy",
+      "label": "policy/CiDeployPolicy",
+      "message": "policy/CiDeployPolicy allows lambda:UpdateFunctionCode, iam:PassRole on every resource",
+      "details": [
+        "Allow lambda:CreateFunction, lambda:InvokeFunction, lambda:UpdateFunctionCode, lambda:GetFunction on * [CiDeployPolicy]",
+        "Allow iam:PassRole on * [CiDeployPolicy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Replace Resource '*' with the specific role, key, secret or bucket ARNs required, or add conditions such as iam:PassedToService or aws:ResourceTag.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1548.005"
+      ]
+    },
+    {
+      "id": "S3003",
+      "fingerprint": "77942b008b866ab4",
+      "title": "Bucket Block Public Access missing or partly disabled",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports Block Public Access has IgnorePublicAcls, RestrictPublicBuckets disabled",
+      "details": [],
+      "source_file": "s3/buckets/acme-exports/public-access-block.json",
+      "remediation": "Turn on all four Block Public Access settings at the account level, and on the bucket unless it deliberately serves public content.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3003",
+      "fingerprint": "3e777e964e360488",
+      "title": "Bucket Block Public Access missing or partly disabled",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-public",
+      "label": "bucket/acme-public",
+      "message": "bucket/acme-public has no Block Public Access configuration",
+      "details": [],
+      "source_file": "s3/buckets/acme-public/public-access-block.json",
+      "remediation": "Turn on all four Block Public Access settings at the account level, and on the bucket unless it deliberately serves public content.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3003",
+      "fingerprint": "82c95aa3920efcbc",
+      "title": "Bucket Block Public Access missing or partly disabled",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-uploads",
+      "label": "bucket/acme-uploads",
+      "message": "bucket/acme-uploads Block Public Access has BlockPublicPolicy, RestrictPublicBuckets disabled",
+      "details": [],
+      "source_file": "s3/buckets/acme-uploads/public-access-block.json",
+      "remediation": "Turn on all four Block Public Access settings at the account level, and on the bucket unless it deliberately serves public content.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3004",
+      "fingerprint": "f58754f6b4e76353",
+      "title": "Account-level Block Public Access missing or partly disabled",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3::111122223333:account",
+      "label": "account/111122223333",
+      "message": "account 111122223333 has no account-level Block Public Access",
+      "details": [],
+      "source_file": "s3/account-public-access-block.json",
+      "remediation": "Enable all four settings with `aws s3control put-public-access-block` (or in the S3 console under 'Block Public Access settings for this account').",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'Block Public Access' controls"
+      ],
+      "mitre_attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "S3008",
+      "fingerprint": "7d1798b2c75af14e",
+      "title": "Bucket policy does not enforce TLS",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports has no bucket policy, so plain-HTTP requests are not denied",
+      "details": [],
+      "source_file": "s3/buckets/acme-exports/policy.json",
+      "remediation": "Add a statement: Effect Deny, Principal \"*\", Action \"s3:*\", Resource the bucket and bucket/*, Condition {\"Bool\": {\"aws:SecureTransport\": \"false\"}}.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'deny HTTP requests' control"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "S3008",
+      "fingerprint": "23b78f0b34555d8f",
+      "title": "Bucket policy does not enforce TLS",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-public",
+      "label": "bucket/acme-public",
+      "message": "bucket/acme-public policy has no Deny for aws:SecureTransport=false",
+      "details": [],
+      "source_file": "s3/buckets/acme-public/policy.json",
+      "remediation": "Add a statement: Effect Deny, Principal \"*\", Action \"s3:*\", Resource the bucket and bucket/*, Condition {\"Bool\": {\"aws:SecureTransport\": \"false\"}}.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'deny HTTP requests' control"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "S3008",
+      "fingerprint": "c845947f9538ad10",
+      "title": "Bucket policy does not enforce TLS",
+      "severity": "medium",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-uploads",
+      "label": "bucket/acme-uploads",
+      "message": "bucket/acme-uploads policy has no Deny for aws:SecureTransport=false",
+      "details": [],
+      "source_file": "s3/buckets/acme-uploads/policy.json",
+      "remediation": "Add a statement: Effect Deny, Principal \"*\", Action \"s3:*\", Resource the bucket and bucket/*, Condition {\"Bool\": {\"aws:SecureTransport\": \"false\"}}.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 'deny HTTP requests' control"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "TRU002",
+      "fingerprint": "5bab0a53a93c4035",
+      "title": "Cross-account trust without sts:ExternalId",
+      "severity": "medium",
+      "category": "trust",
+      "resource": "arn:aws:iam::111122223333:role/vendor-monitoring",
+      "label": "role/vendor-monitoring",
+      "message": "role/vendor-monitoring trusts account 444455556666 without sts:ExternalId",
+      "details": [
+        "Allow sts:AssumeRole for Principal AWS arn:aws:iam::444455556666:root [vendor-monitoring trust policy]"
+      ],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "For vendors, require the unique sts:ExternalId they issue you. For your own accounts, trust specific role ARNs and/or add aws:PrincipalOrgID.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1199"
+      ]
+    },
+    {
+      "id": "CRD005",
+      "fingerprint": "d1bfb6031f581c0c",
+      "title": "Active access key unused",
+      "severity": "low",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/dave.contractor",
+      "label": "user/dave.contractor",
+      "message": "user/dave.contractor access key 1 has never been used",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Deactivate the key, wait to confirm nothing breaks, then delete it.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.12 (credentials unused for 45 days or more disabled; iamwarden uses 90 days)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "CRD005",
+      "fingerprint": "5711e8d1b5745b35",
+      "title": "Active access key unused",
+      "severity": "low",
+      "category": "credentials",
+      "resource": "arn:aws:iam::111122223333:user/frank.legacy",
+      "label": "user/frank.legacy",
+      "message": "user/frank.legacy access key 2 has never been used",
+      "details": [],
+      "source_file": "iam/credential-report.csv",
+      "remediation": "Deactivate the key, wait to confirm nothing breaks, then delete it.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.12 (credentials unused for 45 days or more disabled; iamwarden uses 90 days)"
+      ],
+      "mitre_attack": [
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "c97e26858a0b5e59",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:group/Support",
+      "label": "group/Support",
+      "message": "group/Support has inline policies: support-tools",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "14e46633d9eb5ad7",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:role/app-instance",
+      "label": "role/app-instance",
+      "message": "role/app-instance has inline policies: app",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "aeaabde01b90debb",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:role/ops-deploy",
+      "label": "role/ops-deploy",
+      "message": "role/ops-deploy has inline policies: deploy",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "b0a4bc246b07a2c0",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/bob.dev",
+      "label": "user/bob.dev",
+      "message": "user/bob.dev has inline policies: dev-self-service",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "51a845d5b03e4f35",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/erin.analyst",
+      "label": "user/erin.analyst",
+      "message": "user/erin.analyst has inline policies: self-manage",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "1f9e11c4281cfc23",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/grace.ops",
+      "label": "user/grace.ops",
+      "message": "user/grace.ops has inline policies: ops-access",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "IAM004",
+      "fingerprint": "c0568dea946a0b5c",
+      "title": "Inline policies in use",
+      "severity": "low",
+      "category": "iam",
+      "resource": "arn:aws:iam::111122223333:user/ivan.helpdesk",
+      "label": "user/ivan.helpdesk",
+      "message": "user/ivan.helpdesk has inline policies: key-rotation",
+      "details": [],
+      "source_file": "iam/account-authorization-details.json",
+      "remediation": "Move the permissions into customer-managed policies and attach them to groups (for users) or roles, so they are versioned and visible in one place.",
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations v1.5.0 1.15 (users receive permissions only through groups)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "S3005",
+      "fingerprint": "a69097e6721dbc99",
+      "title": "No default bucket encryption",
+      "severity": "low",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports has no default encryption",
+      "details": [],
+      "source_file": "s3/buckets/acme-exports/encryption.json",
+      "remediation": "Set default encryption explicitly (SSE-KMS with a customer-managed key where you need key-level access control and CloudTrail visibility of decrypts).",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - S3 encryption-at-rest control area"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "S3006",
+      "fingerprint": "603f903ec63a9c3a",
+      "title": "Bucket versioning not enabled",
+      "severity": "low",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports versioning is suspended",
+      "details": [],
+      "source_file": "s3/buckets/acme-exports/versioning.json",
+      "remediation": "Enable versioning and add a lifecycle rule to expire non-current versions so storage costs stay bounded.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1485",
+        "T1486"
+      ]
+    },
+    {
+      "id": "S3006",
+      "fingerprint": "ef4901e6b3de3a80",
+      "title": "Bucket versioning not enabled",
+      "severity": "low",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-public",
+      "label": "bucket/acme-public",
+      "message": "bucket/acme-public versioning is never enabled",
+      "details": [],
+      "source_file": "s3/buckets/acme-public/versioning.json",
+      "remediation": "Enable versioning and add a lifecycle rule to expire non-current versions so storage costs stay bounded.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ],
+      "cis": [],
+      "mitre_attack": [
+        "T1485",
+        "T1486"
+      ]
+    },
+    {
+      "id": "S3007",
+      "fingerprint": "544b067520d2bf98",
+      "title": "Server access logging disabled",
+      "severity": "low",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-exports",
+      "label": "bucket/acme-exports",
+      "message": "bucket/acme-exports has access logging disabled",
+      "details": [],
+      "source_file": "s3/buckets/acme-exports/logging.json",
+      "remediation": "Enable server access logging to a dedicated log bucket, or enable CloudTrail data events for the bucket.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - logging control area (S3 access logging)"
+      ],
+      "mitre_attack": []
+    },
+    {
+      "id": "S3007",
+      "fingerprint": "114dc23bbfadb5fe",
+      "title": "Server access logging disabled",
+      "severity": "low",
+      "category": "s3",
+      "resource": "arn:aws:s3:::acme-public",
+      "label": "bucket/acme-public",
+      "message": "bucket/acme-public has access logging disabled",
+      "details": [],
+      "source_file": "s3/buckets/acme-public/logging.json",
+      "remediation": "Enable server access logging to a dedicated log bucket, or enable CloudTrail data events for the bucket.",
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+      ],
+      "cis": [
+        "CIS AWS Foundations - logging control area (S3 access logging)"
+      ],
+      "mitre_attack": []
+    }
+  ],
+  "attack_paths": [
+    {
+      "start": "role/ops-deploy",
+      "start_arn": "arn:aws:iam::111122223333:role/ops-deploy",
+      "hops": [
+        {
+          "from": "role/ops-deploy",
+          "via": "PE-12 PutRolePolicy",
+          "to": "admin-equivalent"
+        }
+      ],
+      "summary": "role/ops-deploy --[PE-12 PutRolePolicy]--> admin-equivalent"
+    },
+    {
+      "start": "user/bob.dev",
+      "start_arn": "arn:aws:iam::111122223333:user/bob.dev",
+      "hops": [
+        {
+          "from": "user/bob.dev",
+          "via": "PE-01 CreatePolicyVersion",
+          "to": "admin-equivalent"
+        }
+      ],
+      "summary": "user/bob.dev --[PE-01 CreatePolicyVersion]--> admin-equivalent"
+    },
+    {
+      "start": "user/carol.ci",
+      "start_arn": "arn:aws:iam::111122223333:user/carol.ci",
+      "hops": [
+        {
+          "from": "user/carol.ci",
+          "via": "PE-15 PassRole to Lambda (invoke)",
+          "to": "role/lambda-admin-exec (admin-equivalent)"
+        }
+      ],
+      "summary": "user/carol.ci --[PE-15 PassRole to Lambda (invoke)]--> role/lambda-admin-exec (admin-equivalent)"
+    },
+    {
+      "start": "user/dave.contractor",
+      "start_arn": "arn:aws:iam::111122223333:user/dave.contractor",
+      "hops": [
+        {
+          "from": "user/dave.contractor",
+          "via": "PE-17 UpdateFunctionCode",
+          "to": "role/lambda-admin-exec (admin-equivalent)"
+        }
+      ],
+      "summary": "user/dave.contractor --[PE-17 UpdateFunctionCode]--> role/lambda-admin-exec (admin-equivalent)"
+    },
+    {
+      "start": "user/erin.analyst",
+      "start_arn": "arn:aws:iam::111122223333:user/erin.analyst",
+      "hops": [
+        {
+          "from": "user/erin.analyst",
+          "via": "PE-07 AttachUserPolicy",
+          "to": "admin-equivalent"
+        }
+      ],
+      "summary": "user/erin.analyst --[PE-07 AttachUserPolicy]--> admin-equivalent"
+    },
+    {
+      "start": "user/heidi.support",
+      "start_arn": "arn:aws:iam::111122223333:user/heidi.support",
+      "hops": [
+        {
+          "from": "user/heidi.support",
+          "via": "PE-13 AddUserToGroup",
+          "to": "admin-equivalent"
+        }
+      ],
+      "summary": "user/heidi.support --[PE-13 AddUserToGroup]--> admin-equivalent"
+    },
+    {
+      "start": "user/ivan.helpdesk",
+      "start_arn": "arn:aws:iam::111122223333:user/ivan.helpdesk",
+      "hops": [
+        {
+          "from": "user/ivan.helpdesk",
+          "via": "PE-04 CreateAccessKey",
+          "to": "user/alice.admin (admin-equivalent)"
+        }
+      ],
+      "summary": "user/ivan.helpdesk --[PE-04 CreateAccessKey]--> user/alice.admin (admin-equivalent)"
+    },
+    {
+      "start": "user/judy.release",
+      "start_arn": "arn:aws:iam::111122223333:user/judy.release",
+      "hops": [
+        {
+          "from": "user/judy.release",
+          "via": "PE-20 PassRole to CloudFormation",
+          "to": "role/cfn-provisioner (admin-equivalent)"
+        }
+      ],
+      "summary": "user/judy.release --[PE-20 PassRole to CloudFormation]--> role/cfn-provisioner (admin-equivalent)"
+    },
+    {
+      "start": "user/grace.ops",
+      "start_arn": "arn:aws:iam::111122223333:user/grace.ops",
+      "hops": [
+        {
+          "from": "user/grace.ops",
+          "via": "sts:AssumeRole",
+          "to": "role/ops-deploy"
+        },
+        {
+          "from": "role/ops-deploy",
+          "via": "PE-12 PutRolePolicy",
+          "to": "admin-equivalent"
+        }
+      ],
+      "summary": "user/grace.ops --[sts:AssumeRole]--> role/ops-deploy --[PE-12 PutRolePolicy]--> admin-equivalent"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,6 @@
+{
+    "LoggingEnabled": {
+        "TargetBucket": "acme-logs",
+        "TargetPrefix": "acme-uploads/"
+    }
+}

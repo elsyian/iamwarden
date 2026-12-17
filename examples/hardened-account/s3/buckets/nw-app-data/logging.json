@@ -1,0 +1,6 @@
+{
+    "LoggingEnabled": {
+        "TargetBucket": "nw-access-logs",
+        "TargetPrefix": "nw-app-data/"
+    }
+}

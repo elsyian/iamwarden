@@ -224,7 +224,7 @@ class PrivilegeEscalation(Check):
     remediation = (
         "Remove the permission, or scope its Resource to ARNs that cannot lead to more access "
         "(e.g. iam:PassRole only on the specific application roles). Use permissions boundaries "
-        "for anyone who must manage IAM. Run `iamwarden paths <export> <principal>` for detail."
+        "for anyone who must manage IAM. Run `iamwarden paths EXPORT_DIR PRINCIPAL` for detail."
     )
     references = (RHINO_URL, EVALUATION_LOGIC)
     mitre = ("T1098", "T1098.001", "T1098.003", "T1548.005")

@@ -1,0 +1,13 @@
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "arn:aws:kms:eu-west-2:777788889999:key/1a2b3c4d-5e6f-7a8b-9c0d-EXAMPLE11111"
+                },
+                "BucketKeyEnabled": true
+            }
+        ]
+    }
+}

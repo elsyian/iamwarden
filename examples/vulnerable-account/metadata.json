@@ -1,0 +1,7 @@
+{
+    "account_id": "111122223333",
+    "collected_at": "2026-12-15T09:00:00+00:00",
+    "collector": "collect.sh",
+    "caller_arn": "arn:aws:sts::111122223333:assumed-role/SecurityAuditRole/auditor",
+    "credential_report_generated": "2026-12-15T08:58:41+00:00"
+}

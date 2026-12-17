@@ -163,6 +163,11 @@ def to_json(result: ScanResult) -> str:
 
 
 # -- Markdown ------------------------------------------------------------------------------
+def md(text: str) -> str:
+    """Escape characters that Markdown would otherwise treat as emphasis or HTML."""
+    return text.replace("*", "\\*").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def to_markdown(result: ScanResult) -> str:
     account = result.account
     counts = result.counts()
@@ -207,8 +212,8 @@ def to_markdown(result: ScanResult) -> str:
             continue
         out += [f"### {severity.value.capitalize()} ({len(group)})", ""]
         for finding in group:
-            out.append(f"- **{finding.check_id}** `{finding.label}`: {finding.message}")
-            out.extend(f"  - {d}" for d in finding.details)
+            out.append(f"- **{finding.check_id}** `{finding.label}`: {md(finding.message)}")
+            out.extend(f"  - {md(d)}" for d in finding.details)
         out.append("")
 
     triggered = sorted({f.check_id for f in result.findings})
@@ -216,8 +221,8 @@ def to_markdown(result: ScanResult) -> str:
         out += ["## Check reference", ""]
         for check_id in triggered:
             check = REGISTRY[check_id]
-            out += [f"### {check.id}: {check.title}", "", check.description, ""]
-            out += [f"**Remediation:** {check.remediation}", ""]
+            out += [f"### {check.id}: {md(check.title)}", "", md(check.description), ""]
+            out += [f"**Remediation:** {md(check.remediation)}", ""]
             mappings = list(check.cis) + [f"MITRE ATT&CK {t}" for t in check.mitre]
             if mappings:
                 out += [f"**Mappings:** {'; '.join(mappings)}", ""]
@@ -226,6 +231,6 @@ def to_markdown(result: ScanResult) -> str:
 
     if account.warnings:
         out += ["## Notes", ""]
-        out.extend(f"- {w}" for w in account.warnings)
+        out.extend(f"- {md(w)}" for w in account.warnings)
         out.append("")
     return "\n".join(out).rstrip() + "\n"

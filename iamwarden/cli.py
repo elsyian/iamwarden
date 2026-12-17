@@ -16,7 +16,7 @@ from iamwarden.account import Account, ExportError, load_account
 from iamwarden.checks import REGISTRY, all_checks, get_check
 from iamwarden.escalation import METHODS_BY_ID, RHINO_URL, Analysis
 from iamwarden.models import Severity
-from iamwarden.report import render_terminal, to_json, to_markdown
+from iamwarden.report import md, render_terminal, to_json, to_markdown
 from iamwarden.sarif import to_sarif
 from iamwarden.scanner import scan
 
@@ -168,13 +168,13 @@ def checks_markdown() -> str:
     ]
     checks = all_checks()
     lines += [
-        f"| [{c.id}](#{c.id.lower()}) | {c.severity.value} | {c.category} | {c.title} |"
+        f"| [{c.id}](#{c.id.lower()}) | {c.severity.value} | {c.category} | {md(c.title)} |"
         for c in checks
     ]
     lines.append("")
     for check in checks:
-        lines += [f"## {check.id}", "", f"**{check.title}** ({check.severity.value})", ""]
-        lines += [check.description, "", f"**Remediation:** {check.remediation}", ""]
+        lines += [f"## {check.id}", "", f"**{md(check.title)}** ({check.severity.value})", ""]
+        lines += [md(check.description), "", f"**Remediation:** {md(check.remediation)}", ""]
         if check.cis:
             lines += [f"**CIS:** {'; '.join(check.cis)}", ""]
         if check.mitre:
