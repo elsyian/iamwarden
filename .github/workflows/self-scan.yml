@@ -1,0 +1,35 @@
+name: Self-scan demo
+
+# Scans the deliberately vulnerable example account and uploads the SARIF to GitHub code
+# scanning, to show how iamwarden findings appear in the Security tab. The findings are
+# expected, so the scan step is allowed to "fail" without failing the workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install iamwarden
+        run: python -m pip install .
+      - name: Scan examples/vulnerable-account
+        continue-on-error: true
+        run: iamwarden scan examples/vulnerable-account --format sarif --output iamwarden.sarif --fail-on high
+      - name: Upload SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: iamwarden.sarif
+          category: iamwarden-demo

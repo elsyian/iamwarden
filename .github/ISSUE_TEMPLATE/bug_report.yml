@@ -1,0 +1,46 @@
+name: Bug report
+description: Something iamwarden got wrong - a crash, a false positive or a missed finding
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Please do not paste real account exports, ARNs, account IDs or credential reports.**
+        Reduce the problem to a minimal, fictional policy or file (account ID 111122223333 is fine).
+        Security vulnerabilities in iamwarden itself should be reported privately - see SECURITY.md.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Crash or error message
+        - False positive (reported something that is fine)
+        - False negative (missed a real issue)
+        - Wrong severity or mapping
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: A sanitised policy document or export snippet and the command you ran.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: iamwarden version
+      placeholder: output of `iamwarden --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS
+      placeholder: e.g. Python 3.12 on Ubuntu 24.04

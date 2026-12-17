@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a new check, escalation method, output format or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: For a new check, describe the misconfiguration and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Which AWS API data it needs, what it should report, suggested severity.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: AWS documentation, research write-ups, CIS controls or ATT&CK techniques.
