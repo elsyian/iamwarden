@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="574" viewBox="0 0 800 574" role="img" aria-label="iamwarden checks">
+<style>text{font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="800" height="574" rx="10" fill="#1e1e2e"/>
+<path d="M0 10a10 10 0 0 1 10-10h780a10 10 0 0 1 10 10v24H0z" fill="#181825"/>
+<circle cx="18" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="38" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="58" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="400.0" y="22.0" fill="#6c7086" text-anchor="middle">iamwarden checks</text>
+<text x="18" y="52" xml:space="preserve"><tspan fill="#a6e3a1">$</tspan><tspan fill="#cdd6f4"> iamwarden checks</tspan></text>
+<text x="18" y="71" xml:space="preserve"><tspan fill="#cdd6f4">ID      SEVERITY  CATEGORY     TITLE</tspan></text>
+<text x="18" y="90" xml:space="preserve"><tspan fill="#cdd6f4">CRD001  high      credentials  Console password without MFA</tspan></text>
+<text x="18" y="109" xml:space="preserve"><tspan fill="#cdd6f4">CRD002  critical  credentials  Root account without MFA</tspan></text>
+<text x="18" y="128" xml:space="preserve"><tspan fill="#cdd6f4">CRD003  critical  credentials  Root account has active access keys</tspan></text>
+<text x="18" y="147" xml:space="preserve"><tspan fill="#cdd6f4">CRD004  medium    credentials  Access key older than 90 days</tspan></text>
+<text x="18" y="166" xml:space="preserve"><tspan fill="#cdd6f4">CRD005  low       credentials  Active access key unused</tspan></text>
+<text x="18" y="185" xml:space="preserve"><tspan fill="#cdd6f4">CRD006  medium    credentials  Inactive user still has active access keys</tspan></text>
+<text x="18" y="204" xml:space="preserve"><tspan fill="#cdd6f4">IAM001  high      iam          Administrator-equivalent principal</tspan></text>
+<text x="18" y="223" xml:space="preserve"><tspan fill="#cdd6f4">IAM002  medium    iam          Allow statement uses NotAction</tspan></text>
+<text x="18" y="242" xml:space="preserve"><tspan fill="#cdd6f4">IAM003  medium    iam          Sensitive action allowed on Resource &#x27;*&#x27;</tspan></text>
+<text x="18" y="261" xml:space="preserve"><tspan fill="#cdd6f4">IAM004  low       iam          Inline policies in use</tspan></text>
+<text x="18" y="280" xml:space="preserve"><tspan fill="#cdd6f4">IAM005  critical  iam          Privilege escalation path</tspan></text>
+<text x="18" y="299" xml:space="preserve"><tspan fill="#cdd6f4">IAM006  critical  iam          Indirect path to admin through role assumption</tspan></text>
+<text x="18" y="318" xml:space="preserve"><tspan fill="#cdd6f4">S3001   high      s3           Bucket policy grants public access</tspan></text>
+<text x="18" y="337" xml:space="preserve"><tspan fill="#cdd6f4">S3002   high      s3           Bucket ACL grants access to everyone</tspan></text>
+<text x="18" y="356" xml:space="preserve"><tspan fill="#cdd6f4">S3003   medium    s3           Bucket Block Public Access missing or partly disabled</tspan></text>
+<text x="18" y="375" xml:space="preserve"><tspan fill="#cdd6f4">S3004   medium    s3           Account-level Block Public Access missing or partly disabled</tspan></text>
+<text x="18" y="394" xml:space="preserve"><tspan fill="#cdd6f4">S3005   low       s3           No default bucket encryption</tspan></text>
+<text x="18" y="413" xml:space="preserve"><tspan fill="#cdd6f4">S3006   low       s3           Bucket versioning not enabled</tspan></text>
+<text x="18" y="432" xml:space="preserve"><tspan fill="#cdd6f4">S3007   low       s3           Server access logging disabled</tspan></text>
+<text x="18" y="451" xml:space="preserve"><tspan fill="#cdd6f4">S3008   medium    s3           Bucket policy does not enforce TLS</tspan></text>
+<text x="18" y="470" xml:space="preserve"><tspan fill="#cdd6f4">TRU001  critical  trust        Role can be assumed by any AWS principal</tspan></text>
+<text x="18" y="489" xml:space="preserve"><tspan fill="#cdd6f4">TRU002  medium    trust        Cross-account trust without sts:ExternalId</tspan></text>
+<text x="18" y="508" xml:space="preserve"><tspan fill="#cdd6f4">TRU003  critical  trust        Over-broad federated (OIDC/SAML) trust</tspan></text>
+<text x="18" y="527" xml:space="preserve"></text>
+<text x="18" y="546" xml:space="preserve"><tspan fill="#cdd6f4">23 checks, 21 escalation methods (see `iamwarden explain PE-01`)</tspan></text>
+</svg>

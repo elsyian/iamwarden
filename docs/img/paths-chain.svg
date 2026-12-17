@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="156" viewBox="0 0 1060 156" role="img" aria-label="iamwarden paths">
+<style>text{font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="1060" height="156" rx="10" fill="#1e1e2e"/>
+<path d="M0 10a10 10 0 0 1 10-10h1040a10 10 0 0 1 10 10v24H0z" fill="#181825"/>
+<circle cx="18" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="38" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="58" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="530.0" y="22.0" fill="#6c7086" text-anchor="middle">iamwarden paths</text>
+<text x="18" y="52" xml:space="preserve"><tspan fill="#a6e3a1">$</tspan><tspan fill="#cdd6f4"> iamwarden paths examples/vulnerable-account grace.ops</tspan></text>
+<text x="18" y="71" xml:space="preserve"><tspan fill="#cdd6f4">user/grace.ops  (arn:aws:iam::111122223333:user/grace.ops)</tspan></text>
+<text x="18" y="90" xml:space="preserve"><tspan fill="#cdd6f4">  can assume: role/ops-deploy</tspan></text>
+<text x="18" y="109" xml:space="preserve"><tspan fill="#cdd6f4">  escalation paths: none found</tspan></text>
+<text x="18" y="128" xml:space="preserve"><tspan fill="#cdd6f4">  shortest path to admin: user/grace.ops --[sts:AssumeRole]--&gt; role/ops-deploy --[PE-12 PutRolePolicy]--&gt; admin-equivalent</tspan></text>
+</svg>

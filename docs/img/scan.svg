@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="993" height="1144" viewBox="0 0 993 1144" role="img" aria-label="iamwarden scan">
+<style>text{font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="993" height="1144" rx="10" fill="#1e1e2e"/>
+<path d="M0 10a10 10 0 0 1 10-10h973a10 10 0 0 1 10 10v24H0z" fill="#181825"/>
+<circle cx="18" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="38" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="58" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="496.5" y="22.0" fill="#6c7086" text-anchor="middle">iamwarden scan</text>
+<text x="18" y="52" xml:space="preserve"><tspan fill="#a6e3a1">$</tspan><tspan fill="#cdd6f4"> iamwarden scan examples/vulnerable-account --checks IAM001,IAM006,TRU001,TRU002,TRU003,S3001,S3002,CRD002,CRD003</tspan></text>
+<text x="18" y="71" xml:space="preserve"><tspan fill="#cdd6f4" font-weight="bold">iamwarden 0.1.0</tspan><tspan fill="#cdd6f4">  account 111122223333  data as of 2026-12-15</tspan></text>
+<text x="18" y="90" xml:space="preserve"><tspan fill="#6c7086">scope: 10 users, 4 groups, 8 roles, 6 customer-managed policies, 4 buckets | 9 checks</tspan></text>
+<text x="18" y="109" xml:space="preserve"></text>
+<text x="18" y="128" xml:space="preserve"><tspan fill="#f38ba8" font-weight="bold">CRITICAL (7)</tspan></text>
+<text x="18" y="147" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">CRD002</tspan><tspan fill="#cdd6f4">  root account does not have MFA</tspan></text>
+<text x="18" y="166" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">CRD003</tspan><tspan fill="#cdd6f4">  root account has active access key(s): 1</tspan></text>
+<text x="18" y="185" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">IAM006</tspan><tspan fill="#cdd6f4">  user/grace.ops can reach administrator access in 2 steps</tspan></text>
+<text x="18" y="204" xml:space="preserve"><tspan fill="#6c7086">          user/grace.ops --[sts:AssumeRole]--&gt; role/ops-deploy</tspan></text>
+<text x="18" y="223" xml:space="preserve"><tspan fill="#6c7086">          role/ops-deploy --[PE-12 PutRolePolicy]--&gt; admin-equivalent</tspan></text>
+<text x="18" y="242" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">S3001</tspan><tspan fill="#cdd6f4">   bucket/acme-uploads policy grants public read and write access (s3:PutObject,</tspan></text>
+<text x="18" y="261" xml:space="preserve"><tspan fill="#cdd6f4">          s3:GetObject)</tspan></text>
+<text x="18" y="280" xml:space="preserve"><tspan fill="#6c7086">          Allow s3:PutObject, s3:GetObject for Principal AWS * on arn:aws:s3:::acme-uploads/*</tspan></text>
+<text x="18" y="299" xml:space="preserve"><tspan fill="#6c7086">            (conditional on aws:SecureTransport) [acme-uploads bucket policy]</tspan></text>
+<text x="18" y="318" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">S3002</tspan><tspan fill="#cdd6f4">   bucket/acme-exports ACL grants WRITE to AuthenticatedUsers (any AWS account)</tspan></text>
+<text x="18" y="337" xml:space="preserve"><tspan fill="#6c7086">          grantee http://acs.amazonaws.com/groups/global/AuthenticatedUsers</tspan></text>
+<text x="18" y="356" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">TRU001</tspan><tspan fill="#cdd6f4">  role/debug-access trusts any AWS principal (&#x27;*&#x27;)</tspan></text>
+<text x="18" y="375" xml:space="preserve"><tspan fill="#6c7086">          Allow sts:AssumeRole for Principal AWS * [debug-access trust policy]</tspan></text>
+<text x="18" y="394" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f38ba8" font-weight="bold">TRU003</tspan><tspan fill="#cdd6f4">  role/github-actions-deploy trusts GitHub Actions OIDC with no &#x27;sub&#x27; condition - any GitHub</tspan></text>
+<text x="18" y="413" xml:space="preserve"><tspan fill="#cdd6f4">          repository can assume it</tspan></text>
+<text x="18" y="432" xml:space="preserve"><tspan fill="#6c7086">          Allow sts:AssumeRoleWithWebIdentity for Principal Federated</tspan></text>
+<text x="18" y="451" xml:space="preserve"><tspan fill="#6c7086">            arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com (conditional</tspan></text>
+<text x="18" y="470" xml:space="preserve"><tspan fill="#6c7086">            on token.actions.githubusercontent.com:aud) [github-actions-deploy trust policy]</tspan></text>
+<text x="18" y="489" xml:space="preserve"></text>
+<text x="18" y="508" xml:space="preserve"><tspan fill="#f07178">HIGH (3)</tspan></text>
+<text x="18" y="527" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f07178">IAM001</tspan><tspan fill="#cdd6f4">  user/alice.admin has full administrator access (Allow * on *)</tspan></text>
+<text x="18" y="546" xml:space="preserve"><tspan fill="#6c7086">          Allow * on * [AdministratorAccess via group Admins]</tspan></text>
+<text x="18" y="565" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f07178">S3001</tspan><tspan fill="#cdd6f4">   bucket/acme-public policy grants public read access (s3:GetObject)</tspan></text>
+<text x="18" y="584" xml:space="preserve"><tspan fill="#6c7086">          Allow s3:GetObject for Principal AWS * on arn:aws:s3:::acme-public/* [acme-public bucket</tspan></text>
+<text x="18" y="603" xml:space="preserve"><tspan fill="#6c7086">            policy]</tspan></text>
+<text x="18" y="622" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f07178">S3002</tspan><tspan fill="#cdd6f4">   bucket/acme-exports ACL grants READ to AllUsers (everyone)</tspan></text>
+<text x="18" y="641" xml:space="preserve"><tspan fill="#6c7086">          grantee http://acs.amazonaws.com/groups/global/AllUsers</tspan></text>
+<text x="18" y="660" xml:space="preserve"></text>
+<text x="18" y="679" xml:space="preserve"><tspan fill="#f9e2af">MEDIUM (3)</tspan></text>
+<text x="18" y="698" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f9e2af">IAM001</tspan><tspan fill="#cdd6f4">  role/cfn-provisioner has full administrator access (Allow * on *)</tspan></text>
+<text x="18" y="717" xml:space="preserve"><tspan fill="#6c7086">          Allow * on * [AdministratorAccess]</tspan></text>
+<text x="18" y="736" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f9e2af">IAM001</tspan><tspan fill="#cdd6f4">  role/lambda-admin-exec has full administrator access (Allow * on *)</tspan></text>
+<text x="18" y="755" xml:space="preserve"><tspan fill="#6c7086">          Allow * on * [AdministratorAccess]</tspan></text>
+<text x="18" y="774" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#f9e2af">TRU002</tspan><tspan fill="#cdd6f4">  role/vendor-monitoring trusts account 444455556666 without sts:ExternalId</tspan></text>
+<text x="18" y="793" xml:space="preserve"><tspan fill="#6c7086">          Allow sts:AssumeRole for Principal AWS arn:aws:iam::444455556666:root [vendor-monitoring</tspan></text>
+<text x="18" y="812" xml:space="preserve"><tspan fill="#6c7086">            trust policy]</tspan></text>
+<text x="18" y="831" xml:space="preserve"></text>
+<text x="18" y="850" xml:space="preserve"><tspan fill="#cdd6f4" font-weight="bold">ATTACK PATHS TO ADMIN (9)</tspan></text>
+<text x="18" y="869" xml:space="preserve"><tspan fill="#cdd6f4">  1. role/ops-deploy --[PE-12 PutRolePolicy]--&gt; admin-equivalent</tspan></text>
+<text x="18" y="888" xml:space="preserve"><tspan fill="#cdd6f4">  2. user/bob.dev --[PE-01 CreatePolicyVersion]--&gt; admin-equivalent</tspan></text>
+<text x="18" y="907" xml:space="preserve"><tspan fill="#cdd6f4">  3. user/carol.ci --[PE-15 PassRole to Lambda (invoke)]--&gt; role/lambda-admin-exec</tspan></text>
+<text x="18" y="926" xml:space="preserve"><tspan fill="#cdd6f4">     (admin-equivalent)</tspan></text>
+<text x="18" y="945" xml:space="preserve"><tspan fill="#cdd6f4">  4. user/dave.contractor --[PE-17 UpdateFunctionCode]--&gt; role/lambda-admin-exec (admin-equivalent)</tspan></text>
+<text x="18" y="964" xml:space="preserve"><tspan fill="#cdd6f4">  5. user/erin.analyst --[PE-07 AttachUserPolicy]--&gt; admin-equivalent</tspan></text>
+<text x="18" y="983" xml:space="preserve"><tspan fill="#cdd6f4">  6. user/heidi.support --[PE-13 AddUserToGroup]--&gt; admin-equivalent</tspan></text>
+<text x="18" y="1002" xml:space="preserve"><tspan fill="#cdd6f4">  7. user/ivan.helpdesk --[PE-04 CreateAccessKey]--&gt; user/alice.admin (admin-equivalent)</tspan></text>
+<text x="18" y="1021" xml:space="preserve"><tspan fill="#cdd6f4">  8. user/judy.release --[PE-20 PassRole to CloudFormation]--&gt; role/cfn-provisioner</tspan></text>
+<text x="18" y="1040" xml:space="preserve"><tspan fill="#cdd6f4">     (admin-equivalent)</tspan></text>
+<text x="18" y="1059" xml:space="preserve"><tspan fill="#cdd6f4">  9. user/grace.ops --[sts:AssumeRole]--&gt; role/ops-deploy --[PE-12 PutRolePolicy]--&gt;</tspan></text>
+<text x="18" y="1078" xml:space="preserve"><tspan fill="#cdd6f4">     admin-equivalent</tspan></text>
+<text x="18" y="1097" xml:space="preserve"></text>
+<text x="18" y="1116" xml:space="preserve"><tspan fill="#cdd6f4" font-weight="bold">13 findings (7 critical, 3 high, 3 medium)</tspan></text>
+</svg>

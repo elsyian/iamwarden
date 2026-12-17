@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="213" viewBox="0 0 1060 213" role="img" aria-label="iamwarden paths">
+<style>text{font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="1060" height="213" rx="10" fill="#1e1e2e"/>
+<path d="M0 10a10 10 0 0 1 10-10h1040a10 10 0 0 1 10 10v24H0z" fill="#181825"/>
+<circle cx="18" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="38" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="58" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="530.0" y="22.0" fill="#6c7086" text-anchor="middle">iamwarden paths</text>
+<text x="18" y="52" xml:space="preserve"><tspan fill="#a6e3a1">$</tspan><tspan fill="#cdd6f4"> iamwarden paths examples/vulnerable-account carol.ci</tspan></text>
+<text x="18" y="71" xml:space="preserve"><tspan fill="#cdd6f4">user/carol.ci  (arn:aws:iam::111122223333:user/carol.ci)</tspan></text>
+<text x="18" y="90" xml:space="preserve"><tspan fill="#cdd6f4">  can assume: no roles</tspan></text>
+<text x="18" y="109" xml:space="preserve"><tspan fill="#cdd6f4">  [critical] PE-15 PassRole to Lambda (invoke) (iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction)</tspan></text>
+<text x="18" y="128" xml:space="preserve"><tspan fill="#cdd6f4">      targets: role/lambda-admin-exec (admin-equivalent)</tspan></text>
+<text x="18" y="147" xml:space="preserve"><tspan fill="#cdd6f4">  [critical] PE-17 UpdateFunctionCode (lambda:UpdateFunctionCode)</tspan></text>
+<text x="18" y="166" xml:space="preserve"><tspan fill="#cdd6f4">      targets: role/lambda-admin-exec (admin-equivalent)</tspan></text>
+<text x="18" y="185" xml:space="preserve"><tspan fill="#cdd6f4">  shortest path to admin: user/carol.ci --[PE-15 PassRole to Lambda (invoke)]--&gt; role/lambda-admin-exec (admin-equivalent)</tspan></text>
+</svg>

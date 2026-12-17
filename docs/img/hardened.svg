@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="741" height="156" viewBox="0 0 741 156" role="img" aria-label="iamwarden scan">
+<style>text{font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="741" height="156" rx="10" fill="#1e1e2e"/>
+<path d="M0 10a10 10 0 0 1 10-10h721a10 10 0 0 1 10 10v24H0z" fill="#181825"/>
+<circle cx="18" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="38" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="58" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="370.5" y="22.0" fill="#6c7086" text-anchor="middle">iamwarden scan</text>
+<text x="18" y="52" xml:space="preserve"><tspan fill="#a6e3a1">$</tspan><tspan fill="#cdd6f4"> iamwarden scan examples/hardened-account --fail-on low</tspan></text>
+<text x="18" y="71" xml:space="preserve"><tspan fill="#cdd6f4" font-weight="bold">iamwarden 0.1.0</tspan><tspan fill="#cdd6f4">  account 777788889999  data as of 2026-12-15</tspan></text>
+<text x="18" y="90" xml:space="preserve"><tspan fill="#6c7086">scope: 2 users, 1 group, 3 roles, 4 customer-managed policies, 2 buckets | 23 checks</tspan></text>
+<text x="18" y="109" xml:space="preserve"></text>
+<text x="18" y="128" xml:space="preserve"><tspan fill="#cdd6f4" font-weight="bold">No findings - every check passed.</tspan></text>
+</svg>
