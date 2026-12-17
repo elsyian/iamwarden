@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from iamwarden.checks import credentials, iam
+from iamwarden.checks import credentials, iam, trust
 from iamwarden.checks.base import REGISTRY, Check, ScanContext
 
 __all__ = ["REGISTRY", "Check", "ScanContext", "all_checks", "get_check"]
 
-_MODULES = (iam, credentials)
+_MODULES = (iam, credentials, trust)
 
 
 def all_checks() -> list[Check]:
