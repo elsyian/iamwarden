@@ -7,18 +7,19 @@ import json
 import os
 import sys
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import TextIO
 
 from iamwarden import __version__
 from iamwarden.account import Account, ExportError, load_account
+from iamwarden.baseline import apply_baseline, load_baseline, write_baseline
 from iamwarden.checks import REGISTRY, all_checks, get_check
 from iamwarden.escalation import METHODS_BY_ID, RHINO_URL, Analysis
 from iamwarden.models import Severity
 from iamwarden.report import md, render_terminal, to_json, to_markdown
 from iamwarden.sarif import to_sarif
-from iamwarden.scanner import scan
+from iamwarden.scanner import ScanResult, scan
 
 EXIT_OK, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
 
@@ -64,6 +65,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit 1 if any finding is at or above this severity (default: none)",
     )
     p_scan.add_argument("--checks", help="comma-separated check IDs to run (default: all)")
+    p_scan.add_argument("--baseline", type=Path, help="JSON file of accepted findings to leave out")
+    p_scan.add_argument(
+        "--write-baseline",
+        type=Path,
+        metavar="FILE",
+        help="accept every finding in this scan by adding it to FILE (needs --reason)",
+    )
+    p_scan.add_argument("--reason", help="why the findings are accepted")
+    p_scan.add_argument("--expires", help="accept only until this date (YYYY-MM-DD)")
     p_scan.add_argument("--as-of", help="reference date for credential ages (YYYY-MM-DD)")
     p_scan.add_argument("--color", choices=["auto", "always", "never"], default="auto")
     p_scan.add_argument("-v", "--verbose", action="store_true", help="show every detail line")
@@ -85,10 +95,43 @@ def _load(export_dir: Path, as_of: str | None) -> Account:
     return load_account(export_dir, as_of=_as_of(as_of))
 
 
+def _write_baseline(args: argparse.Namespace, result: ScanResult) -> int:
+    if not args.reason or not args.reason.strip():
+        raise ValueError("--write-baseline needs --reason saying why the findings are accepted")
+    try:
+        expires = date.fromisoformat(args.expires) if args.expires else None
+    except ValueError:
+        raise ValueError(f"invalid --expires date {args.expires!r} (use YYYY-MM-DD)") from None
+    path: Path = args.write_baseline
+    existing = load_baseline(path) if path.exists() else {}
+    apply_baseline(result, existing)
+    added = write_baseline(path, result.findings, args.reason, expires, existing)
+    print(f"added {added} accepted finding(s) to {path}", file=sys.stderr)
+    return EXIT_OK
+
+
+def _apply_baseline(path: Path, result: ScanResult) -> None:
+    outcome = apply_baseline(result, load_baseline(path))
+    for finding, problem in outcome.lapsed:
+        print(f"iamwarden: {finding.check_id} {finding.label}: {problem}", file=sys.stderr)
+    for entry in outcome.stale:
+        print(
+            f"iamwarden: baseline entry {entry.check_id} {entry.label} ({entry.fingerprint}) "
+            "no longer matches a finding; remove it",
+            file=sys.stderr,
+        )
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     account = _load(args.export_dir, args.as_of)
     only = [c for c in args.checks.split(",") if c.strip()] if args.checks else None
     result = scan(account, only=only)
+    if args.write_baseline:
+        return _write_baseline(args, result)
+    if args.reason or args.expires:
+        raise ValueError("--reason and --expires only apply to --write-baseline")
+    if args.baseline:
+        _apply_baseline(args.baseline, result)
     if args.format == "json":
         text = to_json(result)
     elif args.format == "markdown":

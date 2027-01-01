@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- Baseline file for accepted findings: `scan --write-baseline FILE --reason TEXT [--expires DATE]`
+  records them and `scan --baseline FILE` leaves them out of the results and `--fail-on`. Entries
+  lapse when they expire or the severity rises, and entries that match nothing are reported.
+- JSON output has an `accepted` list (empty without a baseline).
+
+### Fixed
+
+- Fingerprints of age-based findings (CRD004, CRD005, CRD006) no longer change every day. The
+  message, which includes the age in days, was part of the fingerprint, so anything tracking findings
+  by fingerprint saw a new one on each export. Stored fingerprints for these checks change once.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

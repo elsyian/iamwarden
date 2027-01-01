@@ -78,6 +78,11 @@ def _scope_line(result: ScanResult) -> str:
     return f"scope: {scope_text(result)} | {plural(len(result.checks), 'check')}"
 
 
+def _nothing_open(result: ScanResult) -> str:
+    # "every check passed" would be untrue when a baseline hides findings.
+    return "No open findings." if result.accepted else "No findings - every check passed."
+
+
 # -- terminal ------------------------------------------------------------------------------
 def _wrap(text: str, indent: int, width: int, hanging: int = 2) -> list[str]:
     return textwrap.wrap(
@@ -130,7 +135,9 @@ def render_terminal(
     if result.findings:
         lines.append(style(summary_line(result), BOLD))
     else:
-        lines.append(style("No findings - every check passed.", BOLD))
+        lines.append(style(_nothing_open(result), BOLD))
+    if result.accepted:
+        lines.append(style(f"{len(result.accepted)} accepted in the baseline, not shown", DIM))
     return "\n".join(lines) + "\n"
 
 
@@ -175,6 +182,7 @@ def to_json(result: ScanResult) -> str:
         "scope": scope(result),
         "summary": {**{s.value: counts[s] for s in Severity}, "total": len(result.findings)},
         "findings": [finding_dict(f) for f in result.findings],
+        "accepted": [{**finding_dict(f), "reason": reason} for f, reason in result.accepted],
         "attack_paths": [attack_path_dict(p) for p in result.analysis.attack_paths],
         "warnings": list(account.warnings),
     }
@@ -224,7 +232,7 @@ def to_markdown(result: ScanResult) -> str:
 
     out += ["## Findings", ""]
     if not result.findings:
-        out += ["No findings - every check passed.", ""]
+        out += [_nothing_open(result), ""]
     for severity in Severity:
         group = [f for f in result.findings if f.severity is severity]
         if not group:
@@ -233,6 +241,15 @@ def to_markdown(result: ScanResult) -> str:
         for finding in group:
             out.append(f"- **{finding.check_id}** `{finding.label}`: {md(finding.message)}")
             out.extend(f"  - {md(d)}" for d in finding.details)
+        out.append("")
+
+    if result.accepted:
+        out += [f"## Accepted findings ({len(result.accepted)})", ""]
+        for finding, reason in result.accepted:
+            out.append(
+                f"- **{finding.check_id}** ({finding.severity.value}) `{finding.label}`: "
+                f"{md(finding.message)}. Accepted: {md(' '.join(reason.split()))}"
+            )
         out.append("")
 
     triggered = sorted({f.check_id for f in result.findings})
