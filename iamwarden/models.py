@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import enum
 import hashlib
+import re
 from dataclasses import dataclass
+
+# Ages in messages ("is 672 days old") go up daily without the finding being a new one.
+_AGE = re.compile(r"\b\d+ days\b")
 
 
 class Severity(enum.Enum):
@@ -65,7 +69,9 @@ class Finding:
 
     @property
     def fingerprint(self) -> str:
-        raw = f"{self.check_id}|{self.resource}|{self.message}".encode()
+        """Identifies the same problem across scans, whatever its current age."""
+        message = _AGE.sub("N days", self.message)
+        raw = f"{self.check_id}|{self.resource}|{message}".encode()
         return hashlib.sha256(raw).hexdigest()[:16]
 
     def sort_key(self) -> tuple[int, str, str, str]:

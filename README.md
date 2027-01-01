@@ -126,6 +126,25 @@ and [SARIF](examples/vulnerable-account.report.sarif). The
 
 ![iamwarden scan output on the hardened example account](docs/img/hardened.svg)
 
+### Accepting known findings
+
+A baseline file records findings you have looked at and decided to live with, so `--fail-on` only
+fails on the rest. Every entry needs a reason, and can have an end date:
+
+```bash
+iamwarden scan acme-export --checks CRD004 --write-baseline baseline.json \
+    --reason "key rotation tracked in SEC-101" --expires 2027-03-31
+iamwarden scan acme-export --baseline baseline.json --fail-on high
+```
+
+`--write-baseline` accepts *every* finding in that scan, so narrow it with `--checks`, or edit the
+file by hand afterwards. Running it again adds new findings and keeps the earlier reasons.
+
+An accepted finding comes back if its end date has passed or its severity has gone up. Entries that
+no longer match anything are reported, so they can't hide the same problem later. Accepted findings
+are counted in the terminal report and listed with their reasons in Markdown and JSON. They are left
+out of SARIF, so code scanning closes the alert. Attack paths are always shown in full.
+
 ### In CI and GitHub code scanning
 
 ```yaml
@@ -234,6 +253,9 @@ answer, and it does **not** model:
   Lambda function policies, SQS/SNS policies and so on).
 - **Condition key semantics.** Any `Condition` makes a result *conditional*; iamwarden does not
   check whether `aws:SourceIp` or `aws:MultiFactorAuthPresent` would actually be satisfied.
+- **Changes inside an accepted finding.** A baseline entry matches on check, resource and message.
+  If an accepted escalation method gains a new target role, the finding stays accepted because only
+  its detail lines changed.
 - **Live inventory.** Lambda functions, Glue endpoints and EC2 instance profiles are not exported,
   so PE-17 and PE-19 assume a function or endpoint *could* exist for any role that trusts the
   service.
@@ -252,7 +274,6 @@ work and a human review.
 - Apply permissions boundaries and SCPs from an AWS Organizations export.
 - KMS key policies and Lambda resource policies.
 - More escalation methods (SageMaker notebooks, SSM `SendCommand`, CodeBuild, ECS task roles).
-- Baseline file to suppress accepted findings with a reason.
 - Optional Lambda/Glue inventory in the collectors to make PE-17/PE-19 exact.
 
 ## Contributing

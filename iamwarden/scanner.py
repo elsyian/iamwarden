@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from iamwarden.account import Account
 from iamwarden.checks import Check, ScanContext, all_checks
@@ -17,6 +17,8 @@ class ScanResult:
     analysis: Analysis
     checks: list[Check]
     findings: list[Finding]
+    accepted: list[tuple[Finding, str]] = field(default_factory=list)
+    """Findings suppressed by a baseline, with the recorded reason."""
 
     def counts(self) -> dict[Severity, int]:
         counts = dict.fromkeys(Severity, 0)

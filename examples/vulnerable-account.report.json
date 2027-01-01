@@ -624,7 +624,7 @@
     },
     {
       "id": "CRD004",
-      "fingerprint": "daddb0e2beab2ebd",
+      "fingerprint": "e840b874ddf6064f",
       "title": "Access key older than 90 days",
       "severity": "medium",
       "category": "credentials",
@@ -646,7 +646,7 @@
     },
     {
       "id": "CRD004",
-      "fingerprint": "b400f62aaf369450",
+      "fingerprint": "9085284acb4ee0a5",
       "title": "Access key older than 90 days",
       "severity": "medium",
       "category": "credentials",
@@ -668,7 +668,7 @@
     },
     {
       "id": "CRD004",
-      "fingerprint": "294977ff0db415bc",
+      "fingerprint": "1a9aa00a5560bb57",
       "title": "Access key older than 90 days",
       "severity": "medium",
       "category": "credentials",
@@ -690,7 +690,7 @@
     },
     {
       "id": "CRD004",
-      "fingerprint": "dd3ff1fe96fe7991",
+      "fingerprint": "02fc5d9d06792cb1",
       "title": "Access key older than 90 days",
       "severity": "medium",
       "category": "credentials",
@@ -712,7 +712,7 @@
     },
     {
       "id": "CRD005",
-      "fingerprint": "65a2819728b6f7ca",
+      "fingerprint": "7b7ec90845aeb2e0",
       "title": "Active access key unused",
       "severity": "medium",
       "category": "credentials",
@@ -735,7 +735,7 @@
     },
     {
       "id": "CRD006",
-      "fingerprint": "1aac80ed172b5095",
+      "fingerprint": "017bc135c0b1965e",
       "title": "Inactive user still has active access keys",
       "severity": "medium",
       "category": "credentials",
@@ -1285,6 +1285,7 @@
       "mitre_attack": []
     }
   ],
+  "accepted": [],
   "attack_paths": [
     {
       "start": "role/ops-deploy",
